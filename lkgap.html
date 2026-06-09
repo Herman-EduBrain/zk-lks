@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LK 2 Identifikasi Gap dan Asesmen Terstandar</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scroll::-webkit-scrollbar { height: 8px; width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+        
+        textarea.normal-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background-color: #ffffff;
+            font-size: 11px;
+            line-height: 1.5;
+            resize: vertical;
+            display: block;
+        }
+        textarea.normal-input:focus {
+            outline: none;
+            border-color: #0d9488;
+            box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.2);
+        }
+
+        /* LIVE PREVIEW AREA DI LAYER WEB */
+        .live-preview-box {
+            margin-top: 4px;
+            padding: 6px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            background-color: #f8fafc;
+            font-size: 11px;
+            min-height: 40px;
+        }
+
+        /* ELEMEN PENGGANTI UNTUK CETAK */
+        .print-text-mirror {
+            display: none;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 10.5px;
+            line-height: 1.5;
+            color: #1e293b;
+            text-align: left;
+        }
+
+        /* ==================== FORMULA PEMBERSIH UNTUK CETAK PDF ==================== */
+        @media print {
+            .no-print { display: none !important; }
+            
+            body, html { 
+                height: auto !important; 
+                overflow: visible !important; 
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            
+            .print-full-container { 
+                height: auto !important; 
+                overflow: visible !important; 
+                max-height: none !important;
+                display: block !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            
+            .print-table-wrapper {
+                overflow: visible !important;
+                max-height: none !important;
+                width: 100% !important;
+                min-width: 100% !important;
+                display: table !important;
+            }
+            
+            table {
+                page-break-inside: auto;
+                width: 100% !important;
+                table-layout: auto !important;
+            }
+            
+            tr {
+                page-break-inside: avoid !important;
+                page-break-after: auto;
+            }
+
+            td {
+                vertical-align: top !important;
+                height: auto !important;
+            }
+            
+            textarea.normal-input, .live-preview-box, .img-btn-container {
+                display: none !important;
+            }
+
+            .print-text-mirror {
+                display: block !important;
+            }
+            
+            select {
+                border: none !important;
+                appearance: none !important;
+                background: transparent !important;
+                font-size: 11px !important;
+                font-weight: bold !important;
+                padding: 0 !important;
+            }
+            
+            .print-border-dot { 
+                border-bottom: 1px dotted #94a3b8 !important; 
+            }
+
+            img {
+                max-width: 180px !important;
+                height: auto !important;
+                display: block;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 p-4 h-screen flex flex-col gap-3 overflow-hidden print-full-container">
+
+    <header class="bg-teal-900 text-white p-3 rounded-xl shadow-xs flex justify-between items-center shrink-0 no-print">
+        <div class="flex items-center gap-3">
+            <div>
+                <h1 class="text-base font-bold tracking-tight">LK 2: Identifikasi Gap dan Asesmen Terstandar</h1>
+                <p class="text-[12px] text-teal-200">Analisis Keselarasan Asesmen Sekolah vs Kompetensi TKA (Mendukung LaTeX & Gambar)</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="text-[11px] bg-teal-950/50 px-3 py-1 rounded-lg border border-teal-800 text-teal-100 text-right">
+                Dibuat oleh : Herman, S.Pd.
+                <p class="text-[8px] text-teal-200">Guru Fisika SMAN Modal Bangsa</p>
+            </div>
+            <span class="text-[10px] bg-emerald-600 text-white px-2 py-1 rounded font-medium shadow-3xs" id="status-penyimpanan">Autosave Aktif</span>
+        </div>
+    </header>
+
+    <div class="bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col flex-1 overflow-hidden print-full-container">
+        
+        <div class="p-4 bg-slate-50 border-b border-slate-200 shrink-0">
+            <div class="text-center border-b-2 border-slate-800 pb-2 mb-3">
+                <h2 class="text-sm font-bold uppercase tracking-wide text-slate-800">LEMBAR KERJA 2 (LK 2)</h2>
+                <p class="text-xs font-semibold text-slate-600">Identifikasi Gap dan Asesmen Terstandar</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                <div class="flex items-center gap-2 print-border-dot">
+                    <span class="font-bold text-slate-600 shrink-0 w-16 md:w-auto">NAMA:</span>
+                    <input type="text" id="lk2-nama" oninput="simpanDataLK2()" class="w-full p-1.5 bg-white border border-slate-200 rounded text-teal-900 font-semibold" placeholder="Nama lengkap...">
+                </div>
+                <div class="flex items-center gap-2 print-border-dot">
+                    <span class="font-bold text-slate-600 shrink-0 w-16 md:w-auto">MAPEL:</span>
+                    <input type="text" id="lk2-mapel" oninput="simpanDataLK2()" class="w-full p-1.5 bg-white border border-slate-200 rounded text-teal-900 font-semibold" placeholder="Contoh: Fisika...">
+                </div>
+                <div class="flex items-center gap-2 print-border-dot">
+                    <span class="font-bold text-slate-600 shrink-0 w-16 md:w-auto">SEKOLAH:</span>
+                    <input type="text" id="lk2-sekolah" oninput="simpanDataLK2()" class="w-full p-1.5 bg-white border border-slate-200 rounded text-teal-900 font-semibold" placeholder="SMAN Modal Bangsa...">
+                </div>
+                <div class="flex items-center gap-2 print-border-dot">
+                    <span class="font-bold text-slate-600 shrink-0 w-16 md:w-auto">KELAS/FASE:</span>
+                    <input type="text" id="lk2-kelas" oninput="simpanDataLK2()" class="w-full p-1.5 bg-white border border-slate-200 rounded text-teal-900 font-semibold" placeholder="Contoh: XI / Fase F...">
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-auto p-4 custom-scroll print-full-container">
+            <div class="border border-slate-200 rounded-xl shadow-3xs bg-white min-w-[1200px] print-table-wrapper">
+                <table class="w-full text-left text-[11px] border-collapse" id="tabel-lk2">
+                    <thead class="bg-teal-900 text-white font-bold text-[10px] uppercase tracking-wide text-center">
+                        <tr class="border-b border-teal-800">
+                            <th rowspan="2" class="p-2 border-r border-teal-800 w-10">No</th>
+                            <th rowspan="2" class="p-2 border-r border-teal-800 w-44">Tujuan Pembelajaran (TP)<br><span class="text-[9px] text-teal-200 font-normal">Kolom (2)</span></th>
+                            <th colspan="2" class="p-1.5 border-r border-teal-800">Komponen TKA</th>
+                            <th rowspan="2" class="p-2 border-r border-teal-800 w-80">Soal Asesmen di Sekolah<br><span class="text-[9px] text-teal-200 font-normal">Kolom (5)</span></th>
+                            <th rowspan="2" class="p-2 border-r border-teal-800 w-32">Status Keselarasan<br><span class="text-[9px] text-teal-200 font-normal">Kolom (6)</span></th>
+                            <th rowspan="2" class="p-2 border-r border-slate-200">Identifikasi Gap dan Tindak Lanjut<br><span class="text-[9px] text-teal-200 font-normal">Kolom (7)</span></th>
+                            <th rowspan="2" class="p-2 no-print w-12">Aksi</th>
+                        </tr>
+                        <tr class="bg-teal-800 text-[9px]">
+                            <th class="p-1.5 border-r border-teal-700 w-40">Kompetensi/Sub Kompetensi <br><span class="text-teal-200 font-normal">Kolom (3)</span></th>
+                            <th class="p-1.5 border-r border-teal-700 w-85">Bentuk & Contoh Soal <br><span class="text-teal-200 font-normal">Kolom (4)</span></th>
+                        </tr>
+                        <tr class="bg-slate-100 text-slate-600 text-[10px] font-bold border-b border-slate-200 text-center">
+                            <td class="p-1 border-r border-slate-200">(1)</td>
+                            <td class="p-1 border-r border-slate-200">(2)</td>
+                            <td class="p-1 border-r border-slate-200">(3)</td>
+                            <td class="p-1 border-r border-slate-200">(4)</td>
+                            <td class="p-1 border-r border-slate-200">(5)</td>
+                            <td class="p-1 border-r border-slate-200">(6)</td>
+                            <td class="p-1 border-r border-slate-200">(7)</td>
+                            <td class="p-1 no-print"></td>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-700 bg-white" id="body-tabel-lk2">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-3 flex justify-start no-print">
+                <button type="button" onclick="tambahBarisLK2()" class="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-lg text-xs transition-all cursor-pointer flex items-center gap-1.5 shadow-3xs">
+                    <span class="material-icons text-sm">add_circle</span> Tambah Baris Analisis Baru
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-50 border border-slate-200 rounded-xl p-2 shrink-0 shadow-xs no-print flex justify-between items-center">
+        <div class="text-[10px] text-slate-500 font-medium">Aplikasi LK 2 Identifikasi Gap • SMAN Modal Bangsa</div>
+        <div class="flex items-center gap-2">
+            <button onclick="resetDataLK2()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold rounded-lg text-xs transition-all cursor-pointer flex items-center gap-1">
+                <span class="material-icons text-xs">delete_sweep</span> Reset Default
+            </button>
+            <button onclick="persiapkanDanCetak()" class="px-5 py-1.5 bg-teal-900 hover:bg-teal-950 text-white font-bold rounded-lg text-xs transition-all cursor-pointer flex items-center gap-1 shadow-2xs">
+                <span class="material-icons text-xs">print</span> Cetak / Save PDF
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        const STORAGE_KEY = "lk2_gap_asesmen_data_v7";
+        let mathjaxTimeout = null;
+
+        const dataDefault = {
+            nama: "", mapel: "Fisika", sekolah: "SMAN Modal Bangsa", kelas: "XI / Fase F",
+            items: [
+                {
+                    tp: "Menganalisis konsep fluida statis dan penerapannya dalam kehidupan sehari-hari.",
+                    kompTka: "Menghitung tekanan hidrostatis dan gaya apung pada sistem fluida berlapis.",
+                    soalTka: "Sebuah balok dimasukkan ke dalam wadah berisi air ($\\rho_1 = 1\\text{ g/cm}^3$) dan minyak ($\\rho_2 = 0,8\\text{ g/cm}^3$). Jika $30\\%$ volume balok berada di dalam minyak dan $50\\%$ berada di dalam air, tentukan masa jenis balok tersebut!\n\nA. $0,62\\text{ g/cm}^3$\nB. $0,74\\text{ g/cm}^3$\nC. $0,86\\text{ g/cm}^3$\nD. $0,92\\text{ g/cm}^3$",
+                    imgTka: "",
+                    soalSekolah: "Tuliskan bunyi Hukum Archimedes dan sebutkan contoh aplikasinya di kehidupan sehari-hari!",
+                    imgSekolah: "",
+                    status: "Tidak Selaras",
+                    gapTindakLanjut: "Identifikasi GAP:\nSoal sekolah masih bersifat hafalan/kognitif rendah (C2), sedangkan TKA menuntut pemahaman matematis hots serta analisis fluida berlapis (C4).\n\nTindak Lanjut:\nUbah soal sekolah agar menggunakan tipe hitungan mekanika fluida yang melibatkan variasi dua zat cair."
+                }
+            ]
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            muatDataLK2();
+        });
+
+        function generateId() {
+            return 'row_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        function triggerMathJaxRender() {
+            clearTimeout(mathjaxTimeout);
+            mathjaxTimeout = setTimeout(() => {
+                if (window.MathJax && MathJax.typesetPromise) {
+                    MathJax.typesetPromise().catch((err) => console.log(err));
+                }
+            }, 300);
+        }
+
+        function updateCellContent(textareaElement) {
+            if (!textareaElement) return;
+            const container = textareaElement.parentElement;
+            const livePreview = container.querySelector('.live-preview-box');
+            const printMirror = container.querySelector('.print-text-mirror');
+            const storedImgHidden = container.querySelector('.hidden-img-data');
+            
+            let currentText = textareaElement.value;
+            let formattedText = currentText.replace(/\n/g, '<br>');
+            
+            let imgHtml = '';
+            if (storedImgHidden && storedImgHidden.value) {
+                imgHtml = `<br><img src="${storedImgHidden.value}" class="max-w-[150px] h-auto rounded border border-slate-200 mt-2">`;
+            }
+
+            if (livePreview) livePreview.innerHTML = formattedText + imgHtml;
+            if (printMirror) printMirror.innerHTML = formattedText + imgHtml;
+
+            triggerMathJaxRender();
+        }
+
+        function handleImageUpload(inputElement, textareaClass) {
+            const file = inputElement.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64String = e.target.result;
+                const tdContainer = inputElement.closest('td');
+                
+                tdContainer.querySelector('.hidden-img-data').value = base64String;
+                
+                const textarea = tdContainer.querySelector('textarea');
+                updateCellContent(textarea);
+                simpanDataLK2();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function hapusGambar(btnElement) {
+            const tdContainer = btnElement.closest('td');
+            tdContainer.querySelector('.hidden-img-data').value = "";
+            const textarea = tdContainer.querySelector('textarea');
+            updateCellContent(textarea);
+            simpanDataLK2();
+        }
+
+        function tambahBarisLK2(obj = null) {
+            const tbody = document.getElementById("body-tabel-lk2");
+            const idRow = generateId();
+            const d = obj || { tp: "", kompTka: "", soalTka: "", imgTka: "", soalSekolah: "", imgSekolah: "", status: "Pilih Status", gapTindakLanjut: "" };
+            
+            const tr = document.createElement("tr");
+            tr.id = idRow;
+            tr.className = "bg-white hover:bg-slate-50/80 border-b border-slate-200 align-top";
+            
+            tr.innerHTML = `
+                <td class="p-2 border-r border-slate-200 text-center font-bold text-slate-400 label-nomor-urut pt-3"></td>
+                <td class="p-1.5 border-r border-slate-200 relative">
+                    <textarea class="normal-input cell-tp" rows="4" placeholder="Ketik Tujuan Pembelajaran..." oninput="updateCellContent(this); simpanDataLK2()">${d.tp}</textarea>
+                    <div class="print-text-mirror"></div>
+                </td>
+                <td class="p-1.5 border-r border-slate-200 relative">
+                    <textarea class="normal-input cell-komptka" rows="4" placeholder="Ketik Kompetensi TKA..." oninput="updateCellContent(this); simpanDataLK2()">${d.kompTka}</textarea>
+                    <div class="print-text-mirror"></div>
+                </td>
+                <td class="p-1.5 border-r border-slate-200 relative">
+                    <textarea class="normal-input font-mono cell-soaltka" rows="5" placeholder="Ketik contoh soal TKA (Gunakan $...$ untuk LaTeX)" oninput="updateCellContent(this); simpanDataLK2()">${d.soalTka || d.soaltka || ''}</textarea>
+                    <div class="live-preview-box custom-scroll"></div>
+                    <div class="print-text-mirror"></div>
+                    <div class="mt-1.5 flex items-center gap-2 no-print img-btn-container">
+                        <label class="px-2 py-1 bg-slate-200 hover:bg-slate-300 rounded text-[10px] font-semibold text-slate-700 cursor-pointer flex items-center gap-1 transition-all">
+                            <span class="material-icons text-[12px]">image</span> Upload Gambar
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'cell-soaltka')">
+                        </label>
+                        <button type="button" onclick="hapusGambar(this)" class="text-slate-400 hover:text-rose-600 transition-colors text-[9px] font-medium">Hapus Gambar</button>
+                    </div>
+                    <input type="hidden" class="hidden-img-data cell-imgtka" value="${d.imgTka || ''}">
+                </td>
+                <td class="p-1.5 border-r border-slate-200 relative">
+                    <textarea class="normal-input cell-soalsekolah" rows="5" placeholder="Ketik contoh soal sekolah (Gunakan $...$ untuk LaTeX)" oninput="updateCellContent(this); simpanDataLK2()">${d.soalSekolah}</textarea>
+                    <div class="live-preview-box custom-scroll"></div>
+                    <div class="print-text-mirror"></div>
+                    <div class="mt-1.5 flex items-center gap-2 no-print img-btn-container">
+                        <label class="px-2 py-1 bg-slate-200 hover:bg-slate-300 rounded text-[10px] font-semibold text-slate-700 cursor-pointer flex items-center gap-1 transition-all">
+                            <span class="material-icons text-[12px]">image</span> Upload Gambar
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'cell-soalsekolah')">
+                        </label>
+                        <button type="button" onclick="hapusGambar(this)" class="text-slate-400 hover:text-rose-600 transition-colors text-[9px] font-medium">Hapus Gambar</button>
+                    </div>
+                    <input type="hidden" class="hidden-img-data cell-imgsekolah" value="${d.imgSekolah || ''}">
+                </td>
+                <td class="p-1.5 border-r border-slate-200 text-center pt-3">
+                    <select class="w-full p-1 cell-status" onchange="perbaruiWarnaStatus(this); simpanDataLK2();">
+                        <option value="Pilih Status" ${d.status === 'Pilih Status' ? 'selected' : ''}>-- Pilih --</option>
+                        <option value="Selaras" ${d.status === 'Selaras' ? 'selected' : ''}>Selaras</option>
+                        <option value="Tidak Selaras" ${d.status === 'Tidak Selaras' ? 'selected' : ''}>Tidak Selaras</option>
+                    </select>
+                </td>
+                
+                <td class="p-1.5 border-r border-slate-200 relative">
+                    <textarea class="normal-input cell-gaptindaklanjut" rows="5" placeholder="Ketik Analisis Gap dan Tindak Lanjut di sini..." oninput="updateCellContent(this); simpanDataLK2()">${d.gapTindakLanjut}</textarea>
+                    <div class="print-text-mirror"></div>
+                </td>
+                
+                <td class="p-2 text-center no-print pt-3">
+                    <button type="button" onclick="hapusBarisLK2('${idRow}')" class="text-rose-600 hover:text-rose-800 cursor-pointer">
+                        <span class="material-icons text-base">delete</span>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+
+            tr.querySelectorAll('textarea.normal-input').forEach(tx => updateCellContent(tx));
+            perbaruiNomorUrut();
+            perbaruiWarnaStatus(tr.querySelector(".cell-status"));
+        }
+
+        function hapusBarisLK2(idRow) {
+            const tbody = document.getElementById("body-tabel-lk2");
+            if (tbody.children.length <= 1) return;
+            document.getElementById(idRow).remove();
+            perbaruiNomorUrut();
+            simpanDataLK2();
+        }
+
+        function perbaruiNomorUrut() {
+            const rows = document.getElementById("body-tabel-lk2").children;
+            for (let i = 0; i < rows.length; i++) {
+                rows[i].querySelector(".label-nomor-urut").innerText = i + 1;
+            }
+        }
+
+        function perbaruiWarnaStatus(selectNode) {
+            if (!selectNode) return;
+            const val = selectNode.value;
+            selectNode.className = "w-full p-1 border rounded text-[11px] font-bold text-center transition-colors cell-status";
+            if (val === "Selaras") selectNode.classList.add("bg-emerald-50", "text-emerald-700", "border-emerald-300");
+            else if (val === "Tidak Selaras") selectNode.classList.add("bg-rose-50", "text-rose-700", "border-rose-300");
+        }
+
+        function simpanDataLK2() {
+            const rows = document.getElementById("body-tabel-lk2").children;
+            const itemArr = [];
+            for (let i = 0; i < rows.length; i++) {
+                const r = rows[i];
+                itemArr.push({
+                    tp: r.querySelector(".cell-tp").value,
+                    kompTka: r.querySelector(".cell-komptka").value,
+                    soalTka: r.querySelector(".cell-soaltka").value,
+                    imgTka: r.querySelector(".cell-imgtka").value,
+                    soalSekolah: r.querySelector(".cell-soalsekolah").value,
+                    imgSekolah: r.querySelector(".cell-imgsekolah").value,
+                    status: r.querySelector(".cell-status").value,
+                    gapTindakLanjut: r.querySelector(".cell-gaptindaklanjut").value
+                });
+            }
+            const payload = {
+                nama: document.getElementById("lk2-nama").value, 
+                mapel: document.getElementById("lk2-mapel").value,
+                sekolah: document.getElementById("lk2-sekolah").value, 
+                kelas: document.getElementById("lk2-kelas").value,
+                items: itemArr
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        }
+
+        function muatDataLK2() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) {
+                document.getElementById("lk2-nama").value = dataDefault.nama;
+                document.getElementById("lk2-mapel").value = dataDefault.mapel;
+                document.getElementById("lk2-sekolah").value = dataDefault.sekolah;
+                document.getElementById("lk2-kelas").value = dataDefault.kelas;
+                dataDefault.items.forEach(item => tambahBarisLK2(item));
+                return;
+            }
+            const data = JSON.parse(raw);
+            document.getElementById("lk2-nama").value = data.nama || "";
+            document.getElementById("lk2-mapel").value = data.mapel || "";
+            document.getElementById("lk2-sekolah").value = data.sekolah || "";
+            document.getElementById("lk2-kelas").value = data.kelas || "";
+            
+            if(data.items && data.items.length > 0) {
+                data.items.forEach(item => tambahBarisLK2(item));
+            } else {
+                dataDefault.items.forEach(item => tambahBarisLK2(item));
+            }
+        }
+
+        function resetDataLK2() {
+            if (confirm("Reset ulang seluruh isi tabel dokumen?")) {
+                localStorage.removeItem(STORAGE_KEY);
+                location.reload();
+            }
+        }
+
+        function persiapkanDanCetak() {
+            const textareas = document.querySelectorAll('textarea.normal-input');
+            textareas.forEach(tx => updateCellContent(tx));
+            
+            setTimeout(() => {
+                window.print();
+            }, 300);
+        }
+    </script>
+</body>
+</html>

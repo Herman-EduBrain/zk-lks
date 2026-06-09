@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Langkah Aktivitas Konten — Zahlen Scientia School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --zs-primary-orange: #f5a623;
+            --zs-blue-action: #0066ff;
+            --zs-bg-cream: #fdfbf7;
+            --zs-navy-dark: #0f172a;
+            --zs-border: #e2e8f0;
+            --zs-success: #10b981;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--zs-bg-cream); color: #1e293b; }
+
+        header {
+            background-color: #ffffff; padding: 20px 30px;
+            border-bottom: 3px solid var(--zs-primary-orange);
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+        .brand-section { display: flex; align-items: center; gap: 15px; }
+        .logo-box { background-color: var(--zs-primary-orange); color: white; width: 45px; height: 45px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 24px; }
+        .brand-title h1 { font-size: 18px; font-weight: 700; color: var(--zs-navy-dark); }
+        .brand-title p { font-size: 12px; color: #64748b; }
+
+        /* Progress Steps Bar */
+        .step-wizard {
+            background: #fff; padding: 20px; display: flex; justify-content: space-around;
+            border-bottom: 1px solid var(--zs-border); margin-bottom: 25px; box-shadow: inset 0 -2px 4px rgba(0,0,0,0.01);
+        }
+        .step-item { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: #94a3b8; }
+        .step-item.active { color: var(--zs-blue-action); }
+        .step-item.completed { color: var(--zs-success); }
+        .step-num { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+        .step-item.active .step-num { border-color: var(--zs-blue-action); background: var(--zs-blue-action); color: white; }
+        .step-item.completed .step-num { border-color: var(--zs-success); background: var(--zs-success); color: white; }
+
+        .container { max-width: 1000px; margin: 20px auto; padding: 0 20px; }
+        .card { background: #ffffff; padding: 30px; border-radius: 14px; border: 1px solid var(--zs-border); box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .card h2 { font-size: 18px; margin-bottom: 25px; color: var(--zs-navy-dark); border-bottom: 2px solid var(--zs-bg-cream); padding-bottom: 12px; }
+        
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        .form-group { margin-bottom: 16px; display: flex; flex-direction: column; }
+        .form-group label { font-size: 12px; font-weight: 600; margin-bottom: 6px; color: #475569; }
+        .form-group input, .form-group select, .form-group textarea { padding: 11px 12px; border: 1px solid var(--zs-border); border-radius: 8px; font-size: 13.5px; background-color: var(--zs-bg-cream); color: #1e293b; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--zs-blue-action); background-color: #fff; box-shadow: 0 0 0 3px rgba(0,102,255,0.08); }
+        
+        .step-panel { display: none; }
+        .step-panel.active { display: block; }
+
+        .action-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 25px; padding-top: 15px; border-top: 1px solid var(--zs-border); }
+        .btn { padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 13.5px; cursor: pointer; border: none; display: flex; align-items: center; gap: 8px; transition: all 0.2s; }
+        .btn-primary { background-color: var(--zs-blue-action); color: white; box-shadow: 0 4px 6px rgba(0,102,255,0.15); }
+        .btn-primary:hover { background-color: #0052cc; }
+        .btn-success { background-color: var(--zs-success); color: white; }
+        .btn-success:hover { background-color: #059669; }
+        .btn:disabled { background-color: #cbd5e1; color: #94a3b8; cursor: not-allowed; box-shadow: none; }
+
+        #groupMapel { display: none; } 
+
+        footer { background-color: var(--zs-navy-dark); color: #94a3b8; text-align: center; padding: 20px; font-size: 12px; margin-top: 60px; border-top: 4px solid var(--zs-primary-orange); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-section">
+            <div class="logo-box">Z</div>
+            <div class="brand-title">
+                <h1>Zahlen Scientia School</h1>
+                <p>Sistem Pengisian Aktivitas Berurutan Bersyarat Kurikulum</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="step-wizard" id="wizardBar">
+        <div class="step-item active" id="wz-0"><div class="step-num">0</div>Identitas</div>
+        <div class="step-item" id="wz-1"><div class="step-num">1</div>LK 1</div>
+        <div class="step-item" id="wz-2"><div class="step-num">2</div>LK 2</div>
+        <div class="step-item" id="wz-3"><div class="step-num">3</div>LK 3</div>
+        <div class="step-item" id="wz-4"><div class="step-num">4</div>Kisi-Kisi</div>
+        <div class="step-item" id="wz-5"><div class="step-num">5</div>Naskah Soal</div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            
+            <div class="step-panel active" id="panel-0">
+                <h2><i class="fa-solid fa-address-card" style="color: var(--zs-primary-orange);"></i> Registrasi Identitas Satuan Pendidikan & Peran</h2>
+                <form id="formIdentitas">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Kabupaten / Kota</label>
+                            <select id="kabupaten" onchange="updateDropdownSekolah()" required>
+                                <option value="">-- Pilih Kabupaten/Kota --</option>
+                                <option value="Kota Lhokseumawe">Kota Lhokseumawe</option>
+                                <option value="Kota Langsa">Kota Langsa</option>
+                                <option value="Kab. Bireuen">Kab. Bireuen</option>
+                                <option value="Kab. Aceh Besar">Kab. Aceh Besar</option>
+                                <option value="Kab. Aceh Jaya">Kab. Aceh Jaya</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nama Satuan Pendidikan (Sekolah)</label>
+                            <select id="namaSekolah" required>
+                                <option value="">-- Pilih Kabupaten Terlebih Dahulu --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>NPSN Sekolah (8 Digit)</label>
+                            <input type="text" id="npsn" maxlength="8" pattern="\d{8}" placeholder="Contoh: 12345678" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nama Kepala Sekolah</label>
+                            <input type="text" id="namaKepsek" placeholder="Nama Lengkap & Gelar..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Jenis Penanggung Jawab</label>
+                            <select id="jenisPj" onchange="aturLogikaPeran()" required>
+                                <option value="">-- Pilih Jenis PJ --</option>
+                                <option value="Penanggung Jawab Sekolah">🏫 Penanggung Jawab Sekolah</option>
+                                <option value="Penanggung Jawab Mapel">🧪 Penanggung Jawab Mapel</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="groupMapel">
+                            <label>Mata Pelajaran (Mapel)</label>
+                            <select id="mapel">
+                                <option value="">-- Pilih Mata Pelajaran --</option>
+                                <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                                <option value="Bahasa Inggris">Bahasa Inggris</option>
+                                <option value="Matematika">Matematika</option>
+                                <option value="PPKn">PPKn</option>
+                                <option value="Bahasa Indonesia Lanjut">Bahasa Indonesia Lanjut</option>
+                                <option value="Bahasa Inggris Lanjut">Bahasa Inggris Lanjut</option>
+                                <option value="Matematika Lanjut">Matematika Lanjut</option>
+                                <option value="Biologi">Biologi</option>
+                                <option value="Fisika">Fisika</option>
+                                <option value="Kimia">Kimia</option>
+                                <option value="Geografi">Geografi</option>
+                                <option value="Sejarah">Sejarah</option>
+                                <option value="Sosiologi">Sosiologi</option>
+                                <option value="Ekonomi">Ekonomi</option>
+                                <option value="Projek Kreatif dan Kewirausahaan">Projek Kreatif dan Kewirausahaan</option>
+                                <option value="Antropologi">Antropologi</option>
+                                <option value="Bahasa Arab">Bahasa Arab</option>
+                                <option value="Bahasa Jerman">Bahasa Jerman</option>
+                                <option value="Bahasa Jepang">Bahasa Jepang</option>
+                                <option value="Bahasa Mandarin">Bahasa Mandarin</option>
+                                <option value="Bahasa Prancis">Bahasa Prancis</option>
+                                <option value="Bahasa Korea">Bahasa Korea</option>
+                                <option value="Pendidikan Agama dan Budi Pekerti">Pendidikan Agama dan Budi Pekerti</option>
+                                <option value="Seni Budaya">Seni Budaya</option>
+                                <option value="Penjaskes">Penjaskes</option>
+                                <option value="Prakarya dan Kewirausahaan">Prakarya dan Kewirausahaan</option>
+                                <option value="Produktif">Produktif</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nama Lengkap Penanggung Jawab (Peserta)</label>
+                            <input type="text" id="pj" placeholder="Nama Pengisi Data..." required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nomor WhatsApp Penanggung Jawab</label>
+                            <input type="tel" id="wa" placeholder="Contoh: 081234567890" required>
+                        </div>
+                    </div>
+                    <div class="action-row">
+                        <button type="button" class="btn btn-primary" id="btnSimpanIdentitas" onclick="simpanIdentitasAwal()">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Validasi & Simpan Registrasi
+                        </button>
+                        <button type="button" class="btn btn-success" id="next-0" onclick="pindahKeTab(1)" disabled>Lanjutkan ke LK 1 <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="step-panel" id="panel-1">
+                <h2><i class="fa-solid fa-file-lines" style="color: var(--zs-blue-action);"></i> Aktivitas 1: Lembar Kerja 1 (Analisis Kompetensi & Capaian)</h2>
+                <div class="form-group">
+                    <label>Tuliskan Deskripsi/Hasil Pengerjaan LK 1 Anda</label>
+                    <textarea id="kontenLK1" rows="6" placeholder="Ketik atau tempel ringkasan analisis LK 1 di sini..." required></textarea>
+                </div>
+                <div class="action-row">
+                    <button type="button" class="btn btn-primary" id="btnSimpanLK1" onclick="simpanLangkahAktivitas(1, 10, 'kontenLK1', 'Menyelesaikan LK 1')"><i class="fa-solid fa-floppy-disk"></i> Simpan Progress LK 1</button>
+                    <button type="button" class="btn btn-success" id="next-1" onclick="pindahKeTab(2)" disabled>Lanjutkan ke LK 2 <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="step-panel" id="panel-2">
+                <h2><i class="fa-solid fa-file-waveform" style="color: var(--zs-blue-action);"></i> Aktivitas 2: Lembar Kerja 2 (Pemetaan Instrumen Asesmen)</h2>
+                <div class="form-group">
+                    <label>Tuliskan Hasil Analisis & Gap LK 2</label>
+                    <textarea id="kontenLK2" rows="6" placeholder="Ketik ringkasan pemetaan instrumen LK 2 di sini..." required></textarea>
+                </div>
+                <div class="action-row">
+                    <button type="button" class="btn btn-primary" id="btnSimpanLK2" onclick="simpanLangkahAktivitas(2, 11, 'kontenLK2', 'Menyelesaikan LK 2')"><i class="fa-solid fa-floppy-disk"></i> Simpan Progress LK 2</button>
+                    <button type="button" class="btn btn-success" id="next-2" onclick="pindahKeTab(3)" disabled>Lanjutkan ke LK 3 <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="step-panel" id="panel-3">
+                <h2><i class="fa-solid fa-file-signature" style="color: var(--zs-blue-action);"></i> Aktivitas 3: Lembar Kerja 3 (Format Revisi Soal Asesmen)</h2>
+                <div class="form-group">
+                    <label>Tuliskan Hasil Rekomendasi/Revisi Butir Soal LK 3</label>
+                    <textarea id="kontenLK3" rows="6" placeholder="Ketik ringkasan perbaikan butir soal LK 3 di sini..." required></textarea>
+                </div>
+                <div class="action-row">
+                    <button type="button" class="btn btn-primary" id="btnSimpanLK3" onclick="simpanLangkahAktivitas(3, 12, 'kontenLK3', 'Menyelesaikan LK 3')"><i class="fa-solid fa-floppy-disk"></i> Simpan Progress LK 3</button>
+                    <button type="button" class="btn btn-success" id="next-3" onclick="pindahKeTab(4)" disabled>Lanjutkan ke Kisi-Kisi Soal <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="step-panel" id="panel-4">
+                <h2><i class="fa-solid fa-border-top-left" style="color: var(--zs-blue-action);"></i> Aktivitas 4: Penyusunan Kisi-Kisi Soal</h2>
+                <div class="form-group">
+                    <label>Tuliskan Struktur Matriks/Kisi-kisi Soal</label>
+                    <textarea id="kontenLK4" rows="6" placeholder="Ketik deskripsi kisi-kisi soal di sini..." required></textarea>
+                </div>
+                <div class="action-row">
+                    <button type="button" class="btn btn-primary" id="btnSimpanLK4" onclick="simpanLangkahAktivitas(4, 13, 'kontenLK4', 'Menyelesaikan Kisi-Kisi')"><i class="fa-solid fa-floppy-disk"></i> Simpan Progress Kisi-Kisi</button>
+                    <button type="button" class="btn btn-success" id="next-4" onclick="pindahKeTab(5)" disabled>Lanjutkan ke Naskah Soal <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="step-panel" id="panel-5">
+                <h2><i class="fa-solid fa-file-import" style="color: var(--zs-success);"></i> Aktivitas 5: Penyerahan Naskah Soal Final</h2>
+                <div class="form-group">
+                    <label>Masukkan Link Naskah Soal Final</label>
+                    <textarea id="kontenLK5" rows="6" placeholder="Masukkan link folder pengumpulan naskah soal final Anda..." required></textarea>
+                </div>
+                <div class="action-row">
+                    <button type="button" class="btn btn-success" id="btnSimpanLK5" onclick="simpanLangkahAktivitas(5, 14, 'kontenLK5', 'Selesai Seluruh Aktivitas')"><i class="fa-solid fa-circle-check"></i> Kirim & Selesaikan Seluruh Lembar Kerja</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Zahlen Scientia School. Struktur Alur Sequence Bersyarat Terintegrasi.</p>
+    </footer>
+
+    <script>
+        const CLOUD_API_URL = "URL_APPLIKASI_WEB_APPS_SCRIPT_ANDA_DI_SINI";
+        let CURRENT_ROW_ID = null;
+
+        const databaseSekolah = {
+            "Kota Lhokseumawe": ["SLB CINTA MANDIRI"],
+            "Kota Langsa": ["SLB GLOBAL SCHOOL LANGSA"],
+            "Kab. Bireuen": ["SLB JEUMPA BIREUEN"],
+            "Kab. Aceh Besar": ["SMK SWASTA GRAFIKA ISS", "SMK-PP NEGERI SAREE", "SMKN 1 LHOKNGA", "SMKS Mahyal Ulum Al-Aziziyah", "SUPM NEGERI LADONG"],
+            "Kab. Aceh Jaya": ["SMA NEGERI 1 CALANG", "SMA NEGERI 1 DARUL HIKMAH", "SMA NEGERI 1 INDRA JAYA", "SMA NEGERI 1 JAYA", "SMA NEGERI 1 KRUENG SABEE", "SMA NEGERI 1 PANGA", "SMA NEGERI 1 SAMPOINIET", "SMA NEGERI 1 SETIA BAKTI", "SMA NEGERI 1 TEUNOM", "SMA NEGERI 2 SAMPOINIET"]
+        };
+
+        function updateDropdownSekolah() {
+            const kab = document.getElementById("kabupaten").value;
+            const selectSekolah = document.getElementById("namaSekolah");
+            selectSekolah.innerHTML = "";
+            if (!kab) { selectSekolah.innerHTML = '<option value="">-- Pilih Kabupaten Terlebih Dahulu --</option>'; return; }
+            selectSekolah.innerHTML = '<option value="">-- Pilih Satuan Pendidikan --</option>';
+            databaseSekolah[kab].forEach(s => {
+                let opt = document.createElement("option"); opt.value = s; opt.innerText = s; selectSekolah.appendChild(opt);
+            });
+        }
+
+        function aturLogikaPeran() {
+            const jenisPj = document.getElementById("jenisPj").value;
+            const groupMapel = document.getElementById("groupMapel");
+            const selectMapel = document.getElementById("mapel");
+
+            if (jenisPj === "Penanggung Jawab Mapel") {
+                groupMapel.style.display = "flex";
+                selectMapel.required = true;
+            } else {
+                groupMapel.style.display = "none";
+                selectMapel.required = false;
+                selectMapel.value = ""; 
+            }
+        }
+
+        function simpanIdentitasAwal() {
+            const fIdentitas = document.getElementById("formIdentitas");
+            if(!fIdentitas.checkValidity()) { fIdentitas.reportValidity(); return; }
+
+            const btn = document.getElementById("btnSimpanIdentitas");
+            const jenisPj = document.getElementById("jenisPj").value;
+            btn.disabled = true;
+            btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Memproses Server...";
+
+            const payload = {
+                kabupaten: document.getElementById("kabupaten").value,
+                namaSekolah: document.getElementById("namaSekolah").value,
+                npsn: document.getElementById("npsn").value,
+                namaKepsek: document.getElementById("namaKepsek").value,
+                jenisPj: jenisPj,
+                mapel: document.getElementById("mapel").value,
+                pj: document.getElementById("pj").value,
+                wa: document.getElementById("wa").value
+            };
+
+            fetch(CLOUD_API_URL, {
+                method: "POST",
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(resData => {
+                if(resData.rowId) {
+                    CURRENT_ROW_ID = resData.rowId;
+                    
+                    if (jenisPj === "Penanggung Jawab Sekolah") {
+                        alert("✓ Registrasi PJ Sekolah Berhasil! Terima kasih, data pendaftaran sekolah Anda telah selesai disimpan secara utuh.");
+                        btn.className = "btn btn-success";
+                        btn.innerHTML = "🏆 Pengisian Selesai (Hanya Pendaftaran)";
+                        document.getElementById("wizardBar").style.display = "none"; 
+                    } else {
+                        alert("✓ Identitas PJ Mapel Terverifikasi! Silakan klik tombol 'Lanjutkan ke LK 1' untuk mulai mengisi rangkaian lembar kerja.");
+                        document.getElementById("wz-0").classList.add("completed");
+                        document.getElementById("next-0").disabled = false;
+                        btn.className = "btn btn-success";
+                        btn.innerHTML = "✓ Identitas Terkunci";
+                    }
+                }
+            })
+            .catch(err => { alert("Error koneksi server: " + err); btn.disabled = false; btn.innerHTML = "Coba Simpan Lagi"; });
+        }
+
+        function simpanLangkahAktivitas(stepIndex, nomorKolomDiSheet, idTextarea, statusText) {
+            const teksKonten = document.getElementById(idTextarea).value;
+            if(!teksKonten.trim()) { alert("Mohon isi laporan aktivitas terlebih dahulu."); return; }
+
+            const btn = document.getElementById(`btnSimpanLK${stepIndex}`);
+            btn.disabled = true;
+            btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Sinkronisasi Cloud...";
+
+            const updateUrl = `${CLOUD_API_URL}?action=updateAktivitas&rowId=${CURRENT_ROW_ID}&kolomIndex=${nomorKolomDiSheet}&konten=${encodeURIComponent(teksKonten)}&statusLabel=${encodeURIComponent(statusText)}`;
+
+            fetch(updateUrl)
+            .then(res => res.json())
+            .then(res => {
+                alert(`✓ Kemajuan Aktivitas ${stepIndex} Berhasil Tersimpan.`);
+                document.getElementById(`wz-${stepIndex}`).classList.add("completed");
+                
+                if(stepIndex < 5) {
+                    document.getElementById(`next-${stepIndex}`).disabled = false;
+                    btn.innerHTML = "✓ Progress Tersimpan";
+                } else {
+                    alert("🎉 Selamat! Anda telah menyelesaikan seluruh rangkaian pengerjaan Aktivitas (LK 1 - Naskah Soal) Zahlen Scientia School.");
+                    btn.innerHTML = "🏆 Seluruh Lembar Kerja Selesai!";
+                }
+            })
+            .catch(err => { alert("Gagal menyimpan progress: " + err); btn.disabled = false; btn.innerHTML = "Coba Simpan Progress Lagi"; });
+        }
+
+        function pindahKeTab(targetStep) {
+            document.querySelectorAll(".step-panel").forEach(p => p.classList.remove("active"));
+            document.querySelectorAll(".step-item").forEach(w => w.classList.remove("active"));
+            
+            document.getElementById(`panel-${targetStep}`).classList.add("active");
+            document.getElementById(`wz-${targetStep}`).classList.add("active");
+        }
+    </script>
+</body>
+</html>

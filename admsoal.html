@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriks Hierarki Indikator & Kompetensi</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #0d9488;
+            --primary-hover: #0f766e;
+            --secondary-color: #f8fafc;
+            --border-color: #cbd5e1;
+            --text-color: #1e293b;
+            --lock-color: #ef4444;
+            --save-color: #2563eb;
+            --save-hover: #1d4ed8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f1f5f9;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+        }
+
+        h2, h3 {
+            text-align: center;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .credit {
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 12px;
+            font-weight: 500;
+        }
+
+        /* Form Identitas */
+        .grid-input {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            background: var(--secondary-color);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .form-group input {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            color: #0f172a;
+        }
+
+        .input-highlight {
+            border: 2px solid var(--primary-color) !important;
+            font-weight: bold;
+            color: #0f766e !important;
+        }
+
+        /* Tabel Analisis */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 35px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            table-layout: fixed;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+
+        th {
+            background-color: #1e293b;
+            color: white;
+            text-align: center;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .center { text-align: center; }
+
+        .cell-input, .cell-textarea, .cell-select {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            box-sizing: border-box;
+        }
+
+        .cell-textarea {
+            resize: vertical;
+            min-height: 50px;
+            line-height: 1.4;
+        }
+
+        .badge-bentuk {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 4px;
+            border: 1px solid #bae6fd;
+        }
+
+        /* Area Naskah Soal bawah */
+        .card-soal {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: 15px;
+            align-items: start;
+            transition: all 0.3s ease;
+        }
+
+        .card-soal.is-locked {
+            background-color: #f1f5f9;
+            opacity: 0.75;
+        }
+
+        .card-soal.is-locked textarea {
+            background-color: #e2e8f0;
+            cursor: not-allowed;
+        }
+
+        .lock-warning {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--lock-color);
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* Unggah Gambar */
+        .image-upload-box {
+            margin-top: 10px;
+            background: #f1f5f9;
+            border: 1px dashed #cbd5e1;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .image-preview-wrapper {
+            margin-top: 12px;
+            max-width: 280px;
+            position: relative;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 5px;
+            background: #fff;
+        }
+
+        .image-preview-wrapper img {
+            width: 100%;
+            border-radius: 4px;
+        }
+
+        .btn-remove-img {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .print-mirror { display: none; white-space: pre-wrap; }
+        .print-soal-wrapper { display: none; }
+
+        /* Tombol Utama */
+        .btn-container {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .flex-gap { display: flex; gap: 12px; }
+
+        .btn-add { background-color: #0d9488; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-print { background-color: #1e293b; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-save { background-color: var(--save-color); color: white; border: none; padding: 10px 24px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-save:hover { background-color: var(--save-hover); }
+        .btn-reset { background-color: #e2e8f0; color: #475569; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-delete { background-color: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+
+        /* Indikator Perubahan Data */
+        .status-badge {
+            float: right; font-size: 11px; background-color: #bae6fd; color: #0369a1; padding: 4px 10px; border-radius: 20px; font-weight: 600; transition: all 0.3s ease;
+        }
+        .status-badge.unsaved {
+            background-color: #fef08a; color: #854d0e;
+        }
+
+        .note {
+            margin-top: 25px; font-size: 12.5px; color: #475569; background: #f8fafc; padding: 12px 16px; border-radius: 6px; border-left: 4px solid var(--primary-color); line-height: 1.5;
+        }
+
+        /* Aplikasi Footer / Watermark Permanen */
+        .app-footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 15px;
+            font-weight: 500;
+        }
+
+        /* Header Lembar Soal Saat Dicetak */
+        .print-header-meta {
+            display: none;
+            border-bottom: 2px solid #000;
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        /* ==================== FORMULA KHUSUS PRINT CETAK ==================== */
+        @media print {
+            .no-print, .btn-delete, .status-badge, .note, .lock-warning, .image-upload-box, .image-preview-wrapper, .app-footer {
+                display: none !important;
+            }
+            body { background-color: #fff !important; margin: 0 !important; padding: 0 !important; }
+            .container { box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
+            .cell-input, .cell-textarea, .cell-select { display: none !important; }
+            .print-mirror { display: block !important; }
+            #container_list_soal, .section-soal h3 { display: none !important; }
+
+            .print-header-meta { display: block !important; }
+
+            .print-soal-wrapper {
+                display: block !important;
+                page-break-before: always !important; 
+                margin-top: 10px;
+            }
+            .print-soal-item {
+                margin-bottom: 25px;
+                display: flex;
+                gap: 12px;
+                font-size: 14px;
+                line-height: 1.6;
+                page-break-inside: avoid !important;
+            }
+            .inline-image-target {
+                display: block;
+                margin: 10px 0;
+                max-width: 320px;
+            }
+            .inline-image-target img { width: 100%; height: auto; border: none; }
+            tr { page-break-inside: avoid !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <span class="status-badge" id="lbl_status">● Seluruh Data Sinkron</span>
+    <h2>MATRIKS INSTRUMEN TELAAH SOAL TERPADU</h2>
+    <div class="credit">Aplikasi Analisis Kelayakan Berdasarkan Konteks Evaluasi Kurikulum</div>
+
+    <div class="grid-input">
+        <div class="form-group">
+            <label>Nama Sekolah</label>
+            <input type="text" id="nama_sekolah" oninput="tandaiAdaPerubahan()" value="SMAN Negeri Modal Bangsa">
+        </div>
+        <div class="form-group">
+            <label>Mata Pelajaran</label>
+            <input type="text" id="mata_pelajaran" oninput="tandaiAdaPerubahan()" value="Fisika">
+        </div>
+        <div class="form-group">
+            <label>Nama Penelaah / Guru</label>
+            <input type="text" id="penelaah" oninput="tandaiAdaPerubahan()" value="Herman, S.Pd.">
+        </div>
+        <div class="form-group">
+            <label style="color: var(--primary-color); font-weight: 700;">Tahun Pelajaran:</label>
+            <input type="text" id="tahun_pelajaran" class="input-highlight" oninput="tandaiAdaPerubahan()" value="2026/2027">
+        </div>
+    </div>
+
+    <h3>Hierarki Indikator</h3>
+    <div class="table-responsive">
+        <table id="tabel_telaah">
+            <thead>
+                <tr>
+                    <th style="width: 4%;">No</th>
+                    <th style="width: 15%;">Elemen/Subelemen</th>
+                    <th style="width: 10%;">Fase/Kelas</th>
+                    <th style="width: 25%;">Kompetensi</th>
+                    <th style="width: 11%;">Level Kognitif</th>
+                    <th style="width: 13%;">Bentuk Soal</th>
+                    <th style="width: 16%;">Indikator Soal</th>
+                    <th style="width: 6%;" class="no-print">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="body_matriks"></tbody>
+        </table>
+    </div>
+
+    <div class="btn-container no-print" style="margin-bottom: 40px;">
+        <button class="btn-add" onclick="tambahBarisMatriksDanSoal()">➕ Tambah Baris Indikator & Soal</button>
+    </div>
+
+    <div class="section-soal">
+        <h3>Lampiran Berkas Soal (Sistem Sisip Gambar Fleksibel)</h3>
+        <div id="container_list_soal"></div>
+    </div>
+
+    <div id="wadah_cetak_soal_murni" class="print-soal-wrapper">
+        <div class="print-header-meta">
+            <table style="width: 100%; border: none; table-layout: auto;">
+                <tr style="border: none;">
+                    <td style="width: 65%; border: none; padding: 0; font-weight: bold; font-size: 15px; text-transform: uppercase;">
+                        LAMPIRAN: INSTRUMEN BUTIR SOAL EVALUASI
+                    </td>
+        
+                </tr>
+            </table>
+            <div style="margin-top: 8px; font-size: 12px; display: flex; justify-content: space-between;">
+                <span><strong>Satuan Pendidikan:</strong> <span id="p_lbl_sekolah"></span></span>
+                <span><strong>Mata Pelajaran:</strong> <span id="p_lbl_mapel"></span></span>
+                <span><strong>TA:</strong> <span id="p_lbl_tahun"></span></span>
+            </div>
+        </div>
+        
+        <div id="print_soal_list_target"></div>
+    </div>
+
+    <div class="btn-container no-print" style="border-top: 1px solid var(--border-color); padding-top: 20px;">
+        <div class="flex-gap">
+            <button class="btn-save" id="btn_simpan" onclick="simpanSeluruhData(true)">💾 Simpan Data Pemetaan</button>
+            <button class="btn-print" onclick="jalankanCetakDokumen()">🖨️ Cetak / Save PDF</button>
+        </div>
+        <button class="btn-reset" onclick="resetKeDefault()">↺ Reset Kosong</button>
+    </div>
+
+    <div class="note no-print">
+        <strong>💡 Informasi Penempatan Gambar:</strong> Ketik kode unik <code style="color:var(--primary-hover); font-weight:bold;">[GAMBAR]</code> di dalam kotak teks untuk meletakkan grafik buatan Bapak di posisi mana saja yang diinginkan.
+    </div>
+
+    <div class="app-footer no-print">
+        🛠️ Sistem Aplikasi Dikembangkan & Dibuat oleh: <strong>Herman, S.Pd. — Guru Fisika SMAN Modal Bangsa</strong>
+    </div>
+</div>
+
+<script>
+    const STORAGE_KEY_MAS = "aplikasi_telaah_soal_v15_herman";
+
+    const dataDefaultAwal = {
+        sekolah: "SMAN Negeri Modal Bangsa",
+        mapel: "Fisika",
+        penelaah: "Herman, S.Pd.",
+        tahunPelajaran: "2026/2027",
+        items: [
+            { 
+                elemen: "Kinematika Gerak Lurus", 
+                faseKelas: "Fase F / XI", 
+                kompetensi: "Menganalisis besaran-besaran fisis pada gerak lurus dengan grafik.", 
+                levelKog: "L3 (C4)", 
+                shapes: "PG",
+                bentukSoal: "PG",
+                indikator: "Disajikan grafik posisi (x) terhadap waktu (t), siswa mampu menentukan kecepatan benda pada waktu tertentu.", 
+                naskahSoal: "Sebuah benda bergerak lurus di sepanjang sumbu-X dengan karakteristik grafik posisi ($x$) terhadap waktu ($t$) seperti di bawah ini:\n\n[GAMBAR]\n\nBerdasarkan grafik tersebut, hitunglah besar kecepatan sesaat benda pada saat $t = 3\\text{ detik}$!",
+                gambarB64: "" 
+            }
+        ]
+    };
+
+    document.addEventListener("DOMContentLoaded", () => { muatDataMas(); });
+
+    function muatDataMas() {
+        const dataLokalRaw = localStorage.getItem(STORAGE_KEY_MAS);
+        if (!dataLokalRaw) {
+            renderAplikasiUtuh(dataDefaultAwal.items);
+            return;
+        }
+        const dataParsed = JSON.parse(dataLokalRaw);
+        document.getElementById("nama_sekolah").value = dataParsed.sekolah || "";
+        document.getElementById("mata_pelajaran").value = dataParsed.mapel || "";
+        document.getElementById("penelaah").value = dataParsed.penelaah || "";
+        document.getElementById("tahun_pelajaran").value = dataParsed.tahunPelajaran || "";
+        renderAplikasiUtuh(dataParsed.items || []);
+    }
+
+    function renderAplikasiUtuh(arrItems) {
+        const tbody = document.getElementById("body_matriks");
+        const containerSoal = document.getElementById("container_list_soal");
+        tbody.innerHTML = ""; containerSoal.innerHTML = "";
+
+        arrItems.forEach((item, index) => {
+            const noSoal = index + 1;
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td class="center font-urut" style="padding-top: 14px; font-weight: bold; color: #94a3b8;">${noSoal}</td>
+                <td><input type="text" class="cell-input key-elemen" value="${item.elemen || ''}" oninput="jalankanValidasiDanMirror(this, ${index})"><div class="print-mirror"></div></td>
+                <td><input type="text" class="cell-input key-fase" value="${item.faseKelas || ''}" oninput="jalankanValidasiDanMirror(this, ${index})"><div class="print-mirror"></div></td>
+                <td><textarea class="cell-textarea key-kompetensi" oninput="jalankanValidasiDanMirror(this, ${index})">${item.kompetensi || ''}</textarea><div class="print-mirror"></div></td>
+                <td>
+                    <select class="cell-select key-level" onchange="jalankanValidasiDanMirror(this, ${index})">
+                        <option value="L1 (C1/C2)" ${item.levelKog === 'L1 (C1/C2)' ? 'selected' : ''}>L1 (Pemahaman)</option>
+                        <option value="L2 (C3)" ${item.levelKog === 'L2 (C3)' ? 'selected' : ''}>L2 (Aplikasi)</option>
+                        <option value="L3 (C4)" ${item.levelKog === 'L3 (C4)' ? 'selected' : ''}>L3 (Analisis/C4)</option>
+                    </select><div class="print-mirror"></div>
+                </td>
+                <td>
+                    <select class="cell-select key-bentuk" onchange="sinkronisasiLabelBentuk(${index}); jalankanValidasiDanMirror(this, ${index})">
+                        <option value="PG" ${item.bentukSoal === 'PG' ? 'selected' : ''}>Pilihan Ganda</option>
+                        <option value="PGK" ${item.bentukSoal === 'PGK' ? 'selected' : ''}>PG Kompleks</option>
+                        <option value="Uraian" ${item.bentukSoal === 'Uraian' ? 'selected' : ''}>Uraian</option>
+                    </select><div class="print-mirror"></div>
+                </td>
+                <td><textarea class="cell-textarea key-indikator" oninput="jalankanValidasiDanMirror(this, ${index})">${item.indikator || ''}</textarea><div class="print-mirror"></div></td>
+                <td class="center no-print" style="padding-top: 10px;"><button type="button" class="btn-delete" onclick="hapusPaketBaris(${index})">Hapus</button></td>
+            `;
+            tbody.appendChild(tr);
+
+            const divSoal = document.createElement("div");
+            divSoal.className = "card-soal";
+            divSoal.id = `card_soal_index_${index}`;
+            const hasImg = item.gambarB64 && item.gambarB64.trim() !== "";
+
+            divSoal.innerHTML = `
+                <div class="center">
+                    <span style="font-size:11px; font-weight:bold; color:#64748b;">Soal No</span>
+                    <div style="font-size:24px; font-weight:800; color:var(--primary-color);">${noSoal}</div>
+                    <span class="badge-bentuk" id="badge_bentuk_index_${index}">${item.bentukSoal || 'PG'}</span>
+                </div>
+                <div>
+                    <span style="font-size:12px; font-weight:bold; color:#475569;">Isi Teks Stimulus & Naskah Soal (Ketik <span style="color:#0d9488">[GAMBAR]</span> untuk menyisipkan posisi):</span>
+                    <textarea class="cell-textarea key-naskah-soal" oninput="tandaiAdaPerubahan()" style="min-height:110px;" placeholder="Ketik soal disini... Tulis token [GAMBAR] jika ingin menyisipkan bagan grafik di tengah kalimat.">${item.naskahSoal || ''}</textarea>
+                    
+                    <div class="image-upload-box no-print">
+                        <label style="font-size:11.5px; font-weight:bold; color:#475569; cursor:pointer;">
+                            🖼️ Upload Grafik/Gambar Pendukung Soal:
+                            <input type="file" accept="image/*" onchange="prosesKonversiGambar(this, ${index})" style="margin-left:8px; font-size:11px;">
+                        </label>
+                    </div>
+
+                    <div class="image-preview-wrapper" id="wrap_preview_img_${index}" style="display: ${hasImg ? 'block' : 'none'};">
+                        <button class="btn-remove-img" onclick="hapusGambarSoal(${index})">×</button>
+                        <img src="${hasImg ? item.gambarB64 : ''}" id="img_preview_target_${index}" alt="Preview Komponen Grafik">
+                    </div>
+
+                    <input type="hidden" class="key-gambar-hidden" id="hidden_b64_${index}" value="${hasImg ? item.gambarB64 : ''}">
+                    <span class="lock-warning" id="warning_index_${index}"></span>
+                </div>
+            `;
+            containerSoal.appendChild(divSoal);
+            tr.querySelectorAll('.cell-input, .cell-textarea, .cell-select').forEach(el => perbaruiTeksMirror(el));
+        });
+
+        periksaSeluruhKunciValidasi();
+        setLabelStatusSinkron(true);
+        if(window.MathJax && MathJax.typeset) { MathJax.typeset(); }
+    }
+
+    function prosesKonversiGambar(inputElement, index) {
+        const file = inputElement.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const base64String = e.target.result;
+            document.getElementById(`hidden_b64_${index}`).value = base64String;
+            document.getElementById(`img_preview_target_${index}`).src = base64String;
+            document.getElementById(`wrap_preview_img_${index}`).style.display = "block";
+            tandaiAdaPerubahan();
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function hapusGambarSoal(index) {
+        document.getElementById(`hidden_b64_${index}`).value = "";
+        document.getElementById(`img_preview_target_${index}`).src = "";
+        document.getElementById(`wrap_preview_img_${index}`).style.display = "none";
+        const card = document.getElementById(`card_soal_index_${index}`);
+        const inputFiles = card.querySelector("input[type='file']");
+        if(inputFiles) inputFiles.value = "";
+        tandaiAdaPerubahan();
+    }
+
+    function periksaSeluruhKunciValidasi() {
+        const elemenList = document.querySelectorAll(".key-elemen");
+        const faseList = document.querySelectorAll(".key-fase");
+        const kompetensiList = document.querySelectorAll(".key-kompetensi");
+        const indikatorList = document.querySelectorAll(".key-indikator");
+        const cardSoalList = document.querySelectorAll(".card-soal");
+        const naskahTextAreaList = document.querySelectorAll(".key-naskah-soal");
+        const warningTextList = document.querySelectorAll(".lock-warning");
+
+        elemenList.forEach((el, index) => {
+            const isLengkap = (
+                elemenList[index].value.trim() !== "" && 
+                faseList[index].value.trim() !== "" && 
+                kompetensiList[index].value.trim() !== "" && 
+                indikatorList[index].value.trim() !== ""
+            );
+            
+            const card = cardSoalList[index];
+            const txArea = naskahTextAreaList[index];
+            const msg = warningTextList[index];
+            const fileInput = card ? card.querySelector("input[type='file']") : null;
+
+            if (card && txArea && msg) {
+                if (isLengkap) {
+                    card.classList.remove("is-locked");
+                    txArea.disabled = false;
+                    if(fileInput) fileInput.disabled = false;
+                    msg.innerHTML = "✓ Kotak Aktif. Gunakan kode [GAMBAR] untuk mengatur letak grafik.";
+                    msg.style.color = "#0d9488";
+                } else {
+                    card.classList.add("is-locked");
+                    txArea.disabled = true;
+                    if(fileInput) fileInput.disabled = true;
+                    msg.innerHTML = "⚠️ Kunci Terbuka: Lengkapi Pemetaan di Atas Terlebih Dahulu!";
+                    msg.style.color = "#ef4444";
+                }
+            }
+        });
+    }
+
+    function tandaiAdaPerubahan() {
+        setLabelStatusSinkron(false);
+    }
+
+    function setLabelStatusSinkron(isSinkron) {
+        const lbl = document.getElementById("lbl_status");
+        const btn = document.getElementById("btn_simpan");
+        if(isSinkron) {
+            lbl.innerText = "● Seluruh Data Sinkron";
+            lbl.classList.remove("unsaved");
+            btn.style.boxShadow = "none";
+        } else {
+            lbl.innerText = "● Ada Perubahan (Belum Disimpan)";
+            lbl.classList.add("unsaved");
+            btn.style.boxShadow = "0 0 12px rgba(37,99,235,0.6)";
+        }
+    }
+
+    function jalankanValidasiDanMirror(el, index) {
+        perbaruiTeksMirror(el);
+        periksaSeluruhKunciValidasi();
+        tandaiAdaPerubahan();
+    }
+
+    function tambahBarisMatriksDanSoal() {
+        const currentData = kumpulkanDataDariUI();
+        currentData.push({ elemen: "", faseKelas: "", kompetensi: "", levelKog: "L3 (C4)", bentukSoal: "PG", indikator: "", naskahSoal: "", gambarB64: "" });
+        renderAplikasiUtuh(currentData);
+        tandaiAdaPerubahan();
+    }
+
+    function hapusPaketBaris(index) {
+        const tbody = document.getElementById("body_matriks");
+        if(tbody.children.length <= 1) return;
+        const currentData = kumpulkanDataDariUI();
+        currentData.splice(index, 1);
+        renderAplikasiUtuh(currentData);
+        tandaiAdaPerubahan();
+    }
+
+    function sinkronisasiLabelBentuk(index) {
+        const selectBentuk = document.querySelectorAll(".key-bentuk")[index];
+        const badgeBentuk = document.getElementById(`badge_bentuk_index_${index}`);
+        if(selectBentuk && badgeBentuk) { badgeBentuk.innerText = selectBentuk.options[selectBentuk.selectedIndex].text; }
+    }
+
+    function perbaruiTeksMirror(element) {
+        if (!element) return;
+        const container = element.parentElement;
+        const mirror = container.querySelector('.print-mirror');
+        if (mirror) { mirror.innerText = element.value; }
+    }
+
+    function kumpulkanDataDariUI() {
+        const tbody = document.getElementById("body_matriks");
+        if (!tbody) return [];
+        const rows = tbody.children;
+        const dataList = [];
+
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            const inputs = row.querySelectorAll(".cell-input");
+            const textareas = row.querySelectorAll(".cell-textarea");
+            const selects = row.querySelectorAll(".cell-select");
+            const cardSoalKonten = document.querySelectorAll(".key-naskah-soal")[i];
+            const gambarKontenHidden = document.getElementById(`hidden_b64_${i}`);
+
+            dataList.push({
+                elemen: inputs[0] ? inputs[0].value : "",
+                faseKelas: inputs[1] ? inputs[1].value : "",
+                kompetensi: textareas[0] ? textareas[0].value : "",
+                levelKog: selects[0] ? selects[0].value : "L3 (C4)",
+                bentukSoal: selects[1] ? selects[1].value : "PG",
+                indikator: textareas[1] ? textareas[1].value : "",
+                naskahSoal: cardSoalKonten ? cardSoalKonten.value : "",
+                gambarB64: gambarKontenHidden ? gambarKontenHidden.value : ""
+            });
+        }
+        return dataList;
+    }
+
+    function simpanSeluruhData(pemberitahuanUser = false) {
+        const itemsArrayData = kumpulkanDataDariUI();
+        const paketDataSimpan = {
+            sekolah: document.getElementById("nama_sekolah").value,
+            mapel: document.getElementById("mata_pelajaran").value,
+            penelaah: document.getElementById("penelaah").value,
+            tahunPelajaran: document.getElementById("tahun_pelajaran").value,
+            items: itemsArrayData
+        };
+        localStorage.setItem(STORAGE_KEY_MAS, JSON.stringify(paketDataSimpan));
+        setLabelStatusSinkron(true);
+        
+        if(pemberitahuanUser) {
+            alert("✓ Sukses! Berkas instrumen pemetaan dan gambar soal berhasil disimpan ke memori lokal.");
+        }
+    }
+
+    function jalankanCetakDokumen() {
+        // Amankan data terlebih dahulu
+        simpanSeluruhData(false);
+
+        // Sinkronkan data dinamis institusi ke elemen header lembar cetak
+        document.getElementById("p_lbl_sekolah").innerText = document.getElementById("nama_sekolah").value;
+        document.getElementById("p_lbl_mapel").innerText = document.getElementById("mata_pelajaran").value;
+        document.getElementById("p_lbl_tahun").innerText = document.getElementById("tahun_pelajaran").value;
+
+        document.querySelectorAll('.cell-input, .cell-textarea, .cell-select').forEach(el => perbaruiTeksMirror(el));
+
+        const targetPrintList = document.getElementById("print_soal_list_target");
+        targetPrintList.innerHTML = ""; 
+
+        const currentItems = kumpulkanDataDariUI();
+        currentItems.forEach((item, index) => {
+            const divItem = document.createElement("div");
+            divItem.className = "print-soal-item";
+            
+            let htmlNaskahFinal = item.naskahSoal || '*(Belum Diisi)*';
+            
+            let tagGambarHTML = "";
+            if (item.gambarB64 && item.gambarB64.trim() !== "") {
+                tagGambarHTML = `<div class="inline-image-target"><img src="${item.gambarB64}"></div>`;
+            }
+
+            if (tagGambarHTML !== "") {
+                if (htmlNaskahFinal.includes("[GAMBAR]")) {
+                    htmlNaskahFinal = htmlNaskahFinal.replace("[GAMBAR]", tagGambarHTML);
+                } else {
+                    htmlNaskahFinal = htmlNaskahFinal + "<br>" + tagGambarHTML;
+                }
+            } else {
+                htmlNaskahFinal = htmlNaskahFinal.replace("[GAMBAR]", "");
+            }
+
+            divItem.innerHTML = `
+                <div style="font-weight: bold; min-width: 30px;">${index + 1}.</div>
+                <div style="flex: 1;">
+                    <div style="margin-bottom: 5px; white-space: pre-wrap;">${htmlNaskahFinal}</div>
+                    <div style="font-size: 11px; font-weight: bold; color: #475569; font-style: italic; margin-top: 5px;">[Bentuk Soal: ${item.bentukSoal}]</div>
+                </div>
+            `;
+            targetPrintList.appendChild(divItem);
+        });
+
+        if(window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([targetPrintList]).then(() => {
+                setTimeout(() => { window.print(); }, 250);
+            });
+        } else {
+            setTimeout(() => { window.print(); }, 250);
+        }
+    }
+
+    function resetKeDefault() {
+        if (confirm("Apakah Anda yakin ingin mereset lembar pemetaan dan lampiran soal kembali dari awal?")) {
+            localStorage.removeItem(STORAGE_KEY_MAS);
+            location.reload();
+        }
+    }
+</script>
+
+</body>
+</html>

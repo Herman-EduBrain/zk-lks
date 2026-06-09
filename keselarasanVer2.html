@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lembar Kerja 1 Refleksi TKA - Keselarasan</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scroll::-webkit-scrollbar { height: 8px; width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+        @media print {
+            .no-print { display: none !important; }
+            .print-full { height: auto !important; overflow: visible !important; position: static !important; }
+            body { background: white; padding: 0; overflow: visible !important; height: auto !important; }
+            .print-card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+            textarea, input, select { border: none !important; background: transparent !important; padding: 0 !important; outline: none !important; resize: none !important; }
+            .print-border-bottom { border-bottom: 1px dotted #94a3b8 !important; }
+            .page-break { page-break-before: always; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 p-4 h-screen flex flex-col gap-3 overflow-hidden print-full">
+
+    <!-- HEADER APLIKASI (NO-PRINT) -->
+    <header class="bg-blue-900 text-white p-3 rounded-xl shadow-xs flex justify-between items-center shrink-0 no-print">
+        <div class="flex items-center gap-3">
+            <div>
+                <h1 class="text-base font-bold tracking-tight">LK 1 Refleksi TKA: Membangun Keselarasan</h1>
+                <p class="text-[12px] text-blue-200">Kurikulum – Pembelajaran – Asesmen</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="text-[11px] bg-blue-950/50 px-3 py-1 rounded-lg border border-blue-800 text-blue-100 text-right">
+                Dibuat oleh : Herman, S.Pd.
+                <p class="text-[8px] text-blue-200">Guru Fisika SMAN Modal Bangsa</p>
+            </div>
+            <span class="text-[10px] bg-emerald-600 text-white px-2 py-1 rounded font-medium shadow-3xs" id="status-penyimpanan">Autosave Aktif</span>
+        </div>
+    </header>
+
+    <!-- WADAH UTAMA KONTEN -->
+    <div class="bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col flex-1 overflow-hidden print-full print-card">
+        
+        <!-- HEADER DOKUMEN -->
+        <div class="p-4 bg-slate-50 border-b border-slate-200 shrink-0 print-full">
+            <div class="text-center border-b-2 border-slate-800 pb-2 mb-3">
+                <h2 class="text-sm font-bold uppercase tracking-wide text-slate-800">LEMBAR KERJA (LK 1)</h2>
+                <p class="text-xs font-semibold text-slate-600">Refleksi TKA: Membangun Keselarasan Kurikulum, Pembelajaran, dan Asesmen</p>
+                <p class="text-[11px] text-slate-500 italic">Sesi: Keselarasan Kurikulum–Pembelajaran–Asesmen</p>
+            </div>
+            
+            <!-- IDENTITAS GURU -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div class="flex items-center gap-2 print-border-bottom">
+                    <span class="font-bold text-slate-600 shrink-0">Nama Guru:</span>
+                    <input type="text" id="lk-nama" oninput="simpanDataRefleksi()" class="w-full p-1.5 bg-white border border-slate-200 rounded text-blue-900 font-semibold" placeholder="Ketik nama lengkap...">
+                </div>
+                <div class="flex items-center gap-2 print-border-bottom">
+                    <span class="font-bold text-slate-600 shrink-0">Mata Pelajaran:</span>
+                    <input type="text" id="lk-mapel" oninput="simpanDataRefleksi()" class="w-full p-1.5 bg-white border border-slate-200 rounded text-blue-900 font-semibold" placeholder="Contoh: Fisika / Matematika...">
+                </div>
+                <div class="flex items-center gap-2 print-border-bottom">
+                    <span class="font-bold text-slate-600 shrink-0">Kelas / Fase:</span>
+                    <input type="text" id="lk-kelas" oninput="simpanDataRefleksi()" class="w-full p-1.5 bg-white border border-slate-200 rounded text-blue-900 font-semibold" placeholder="Contoh: XI / Fase F...">
+                </div>
+            </div>
+        </div>
+
+        <!-- AREA SCROLLABLE BAGIAN ISI LK -->
+        <div class="flex-1 overflow-y-auto p-4 custom-scroll space-y-5 print-full">
+            
+            <!-- BAGIAN I -->
+            <div class="space-y-2">
+                <div class="bg-blue-900 text-white px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide uppercase shadow-3xs flex justify-between items-center">
+                    <span>BAGIAN I. CERMIN DATA TKA: KOMPETENSI YANG PERLU DIPERKUAT</span>
+                    <span id="counter-baris" class="text-[10px] bg-blue-950 px-2 py-0.5 rounded no-print font-normal">Baris: 1 / 40</span>
+                </div>
+                
+                <div class="overflow-x-auto border border-slate-200 rounded-lg shadow-3xs">
+                    <table class="w-full text-left text-[11px] border-collapse bg-white" id="tabel-kompetensi">
+                        <thead class="bg-slate-100 border-b border-slate-200 font-bold text-slate-700 text-[10px] uppercase">
+                            <tr>
+                                <th class="p-2 border-r border-slate-200 w-1/3">Kompetensi / Domain / Elemen</th>
+                                <th class="p-2 border-r border-slate-200 w-1/2">Contoh Soal / Indikator TKA (Capaian Rendah)</th>
+                                <th class="p-2 border-r border-slate-200 text-center w-28">% Capaian</th>
+                                <th class="p-2 text-center w-12 no-print">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-600" id="body-tabel-kompetensi">
+                            <!-- Render via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex justify-start no-print">
+                    <button type="button" onclick="tambahBarisKompetensi()" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 font-bold rounded-lg text-xs transition-all cursor-pointer flex items-center gap-1 shadow-3xs">
+                        <span class="material-icons text-sm">add_circle</span> Tambah Baris Kompetensi
+                    </button>
+                </div>
+
+                <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-1">
+                    <label class="block text-[10px] font-bold text-slate-700 uppercase">Dari data di atas, kompetensi utama yang ingin saya perkuat:</label>
+                    <textarea id="bi-kesimpulan" oninput="simpanDataRefleksi()" rows="2" class="w-full p-2 bg-white border border-slate-200 rounded-md text-xs font-medium" placeholder="Tuliskan rumusan kompetensi utama fokus penguatan pembelajaran Anda..."></textarea>
+                </div>
+            </div>
+
+            <!-- BAGIAN II (MULTIPLE RUMUSAN & INDIKATOR DINAMIS) -->
+            <div class="space-y-3 print-full">
+                <div class="bg-blue-900 text-white px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide uppercase shadow-3xs flex justify-between items-center">
+                    <span>BAGIAN II. TABEL KESELARASAN: BACKWARD DESIGN</span>
+                    <span id="counter-paket" class="text-[10px] bg-blue-950 px-2 py-0.5 rounded no-print font-normal">Jumlah Paket: 1</span>
+                </div>
+
+                <!-- Container Utama Paket B2 -->
+                <div id="container-paket-b2" class="space-y-6 print-full">
+                    <!-- Paket-paket rumusan dirender dinamis di sini -->
+                </div>
+
+                <!-- TOMBOL TAMBAH PAKET RUMUSAN -->
+                <div class="flex justify-start pt-2 no-print">
+                    <button type="button" onclick="tambahPaketB2()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1.5 shadow-md">
+                        <span class="material-icons text-sm">dynamic_feed</span> + Tambah Rumusan Baru
+                    </button>
+                </div>
+            </div>
+
+            <!-- BAGIAN III -->
+            <div class="space-y-2 page-break">
+                <div class="bg-blue-900 text-white px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide uppercase shadow-3xs">
+                    BAGIAN III. REFLEKSI KESELARASAN
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-3xs space-y-1">
+                        <label class="block font-bold text-slate-700 leading-tight">1. Apakah TP yang Anda rumuskan benar-benar merespons kesenjangan kompetensi yang teridentifikasi dari TKA?</label>
+                        <textarea id="rfl-1" oninput="simpanDataRefleksi()" rows="2" class="w-full p-2 bg-slate-50/50 border border-slate-200 rounded-lg text-[11px]" placeholder="Tulis tanggapan refleksi Anda..."></textarea>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-3xs space-y-1">
+                        <label class="block font-bold text-slate-700 leading-tight">2. Apakah asesmen yang Anda rancang memberikan bukti yang cukup bahwa TP telah tercapai?</label>
+                        <textarea id="rfl-2" oninput="simpanDataRefleksi()" rows="2" class="w-full p-2 bg-slate-50/50 border border-slate-200 rounded-lg text-[11px]" placeholder="Tulis tanggapan refleksi Anda..."></textarea>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-3xs space-y-1">
+                        <label class="block font-bold text-slate-700 leading-tight">3. Apakah aktivitas Memahami–Mengaplikasi–Merefleksi yang dirancang memberikan pengalaman beragam, kontekstual, & menguatkan litnum?</label>
+                        <textarea id="rfl-3" oninput="simpanDataRefleksi()" rows="2" class="w-full p-2 bg-slate-50/50 border border-slate-200 rounded-lg text-[11px]" placeholder="Tulis tanggapan refleksi Anda..."></textarea>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-3xs space-y-1">
+                        <label class="block font-bold text-slate-700 leading-tight">4. Di bagian mana Anda paling merasa kesulitan membangun keselarasan? Apa yang perlu dipelajari lebih lanjut?</label>
+                        <textarea id="rfl-4" oninput="simpanDataRefleksi()" rows="2" class="w-full p-2 bg-slate-50/50 border border-slate-200 rounded-lg text-[11px]" placeholder="Tulis tanggapan refleksi Anda..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOK IMPLEMENTASI DIALOG DARI FILE B21.PNG (NO-PRINT) -->
+            <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl text-xs text-amber-950 space-y-2 shadow-3xs no-print">
+                <div class="flex items-center gap-2 font-bold text-amber-900 border-b border-amber-200 pb-1.5 uppercase tracking-wide">
+                    <span class="material-icons text-sm">cloud_upload</span>
+                    <span>Petunjuk penyimpanan dan unggah LK:</span>
+                </div>
+                <ol class="list-decimal list-inside space-y-2 font-medium">
+                    <li>
+                        <strong class="text-amber-950">Unduh terlebih dahulu</strong>
+                    </li>
+                    <li class="space-y-1">
+                        <strong class="text-amber-950">Simpan dengan penamaan:</strong>
+                        <div class="pl-4 mt-0.5 text-slate-700">
+                            <p class="italic font-semibold tracking-wide text-[11px] bg-amber-100/50 p-1 rounded border border-amber-200/60 inline-block">Provinsi_Nama Sekolah_Mata Pelajaran_Nama Guru</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1">
+                                <span class="material-icons text-[10px]">arrow_right_alt</span> 
+                                <span>Contoh: <span class="font-semibold text-slate-700">Aceh_SMA Negeri Modal Bangsa_Fisika_Herman</span></span>
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <strong class="text-amber-950">Unggah pada gform yang telah disediakan</strong>
+                    </li>
+                </ol>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PANEL NAVIGASI BAWAH (NO-PRINT) -->
+    <footer class="bg-slate-50 border border-slate-200 rounded-xl p-2 shrink-0 shadow-xs no-print flex justify-between items-center">
+        <div class="text-[10px] text-slate-500 font-medium">Aplikasi Refleksi Keselarasan TKA • 2026</div>
+        <div class="flex items-center gap-2">
+            <button onclick="bersihkanCache()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold rounded-lg text-xs transition-all cursor-pointer flex items-center gap-1">
+                <span class="material-icons text-xs">delete_sweep</span> Bersihkan Form
+            </button>
+            <button onclick="jalankanCetak()" class="px-5 py-1.5 bg-blue-900 hover:bg-blue-950 text-white font-bold rounded-lg text-xs transition-all cursor-pointer flex items-center gap-1 shadow-2xs">
+                <span class="material-icons text-xs">print</span> Cetak / Save PDF
+            </button>
+        </div>
+    </footer>
+
+    <!-- LOGIKAL SCRIPT BACKEND -->
+    <script>
+        const KEY_STORAGE = "lk1_refleksi_tka_data_v6";
+        const MAKS_BARIS_BI = 40;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            muatDataRefleksi();
+        });
+
+        function generateIdUnik() {
+            return 'uid_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        /* ============================ LOGIKAL BAGIAN I ============================ */
+        function tambahBarisKompetensi(nilaiKompetensi = "", nilaiIndikator = "", nilaiPersen = "") {
+            const tbody = document.getElementById("body-tabel-kompetensi");
+            if (tbody.children.length >= MAKS_BARIS_BI) {
+                alert("Batas maksimal adalah " + MAKS_BARIS_BI + " baris kompetensi.");
+                return;
+            }
+
+            const idBaris = generateIdUnik();
+            const tr = document.createElement("tr");
+            tr.id = idBaris;
+            tr.className = "bg-white hover:bg-slate-50/60 font-medium text-blue-950 transition-colors";
+            tr.innerHTML = `
+                <td class="p-1.5 border-r border-slate-200">
+                    <textarea class="w-full p-1 bg-white border border-slate-200 rounded text-[11px] lk-dinamis-kompetensi" rows="2" placeholder="Tulis Kompetensi TKA..." oninput="simpanDataRefleksi()">${nilaiKompetensi}</textarea>
+                </td>
+                <td class="p-1.5 border-r border-slate-200">
+                    <textarea class="w-full p-1 bg-white border border-slate-200 rounded text-[11px] lk-dinamis-indikator" rows="2" placeholder="Tulis contoh soal/indikator..." oninput="simpanDataRefleksi()">${nilaiIndikator}</textarea>
+                </td>
+                <td class="p-1.5 border-r border-slate-200 text-center">
+                    <div class="flex items-center justify-center gap-1">
+                        <input type="number" step="0.01" class="w-16 p-1 bg-white border border-slate-200 rounded text-center text-[11px] lk-dinamis-persen" placeholder="0.00" value="${nilaiPersen}" oninput="simpanDataRefleksi()">
+                        <span class="text-xs text-slate-500">%</span>
+                    </div>
+                </td>
+                <td class="p-1.5 text-center no-print">
+                    <button type="button" onclick="hapusBarisKompetensi('${idBaris}')" class="text-rose-600 hover:text-rose-800 transition-colors cursor-pointer">
+                        <span class="material-icons text-base">delete</span>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+            perbaruiCounterBaris();
+            simpanDataRefleksi();
+        }
+
+        function hapusBarisKompetensi(idBaris) {
+            const tbody = document.getElementById("body-tabel-kompetensi");
+            if (tbody.children.length <= 1) {
+                alert("Minimal harus tersedia 1 baris kompetensi.");
+                return;
+            }
+            document.getElementById(idBaris).remove();
+            perbaruiCounterBaris();
+            simpanDataRefleksi();
+        }
+
+        function perbaruiCounterBaris() {
+            const jumlah = document.getElementById("body-tabel-kompetensi").children.length;
+            document.getElementById("counter-baris").innerText = `Baris: ${jumlah} / ${MAKS_BARIS_BI}`;
+        }
+
+
+        /* ============================ LOGIKAL BAGIAN II ============================ */
+        function tambahPaketB2(objData = null) {
+            const container = document.getElementById("container-paket-b2");
+            const idPaket = generateIdUnik();
+            
+            const d = objData || {
+                tp: "", listIndikator: [""], frasaCc: "",
+                fJenis: "", fInst: "", sJenis: "", sBentuk: "", sKriteria: "",
+                mMemahami: "", mMengaplikasi: "", mMerefleksi: "", mSumber: ""
+            };
+
+            const divPaket = document.createElement("div");
+            divPaket.id = idPaket;
+            divPaket.className = "paket-b2-item bg-slate-50/50 border border-slate-300 p-3 rounded-2xl relative space-y-3 print-full";
+            
+            divPaket.innerHTML = `
+                <div class="flex justify-between items-center bg-white px-3 py-1.5 rounded-lg border border-slate-200 shrink-0">
+                    <span class="text-xs font-bold text-blue-900 label-urutan-paket">RUMUSAN 1</span>
+                    <button type="button" onclick="hapusPaketB2('${idPaket}')" class="no-print px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-md text-[11px] font-semibold flex items-center gap-0.5 transition-all cursor-pointer">
+                        <span class="material-icons text-sm">delete_forever</span> Hapus Rumusan Ini
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 items-shrink print-full">
+                    <!-- TAHAP 1 -->
+                    <div class="bg-white border border-slate-200 rounded-xl shadow-3xs flex flex-col print-full">
+                        <div class="p-2 bg-amber-500/10 border-b border-slate-200 text-center rounded-t-xl shrink-0">
+                            <h4 class="text-[11px] font-bold text-amber-900 uppercase label-header-tahap1">TAHAP 1: TUJUAN PEMBELAJARAN (TP)</h4>
+                            <p class="text-[9px] text-amber-700 font-medium">Dan Indikator Ketercapaian TP</p>
+                        </div>
+                        <div class="p-3 space-y-3 flex-1 flex flex-col justify-between text-[11px] print-full">
+                            <div class="space-y-2">
+                                <div>
+                                    <label class="block text-[9px] font-bold text-slate-500 uppercase mb-0.5 label-input-tp">RUMUSAN 1 TP YANG JELAS & TERUKUR:</label>
+                                    <textarea rows="3" class="val-b2-tp w-full p-2 bg-slate-50/50 border border-slate-200 rounded-lg text-xs font-semibold text-blue-950" placeholder="TP harus merespons kompetensi di Bagian I..." oninput="simpanDataRefleksi()">${d.tp}</textarea>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">INDIKATOR KETERCAPAIAN TP (KONDISI TERUKUR):</label>
+                                    <div class="container-indikator-internal space-y-1.5"></div>
+                                    <button type="button" onclick="tambahBarisIndikatorInternal('${idPaket}')" class="no-print mt-2 text-[10px] text-blue-700 hover:text-blue-900 font-bold flex items-center gap-0.5 cursor-pointer">
+                                        <span class="material-icons text-xs">add_circle_outline</span> Tambah Indikator TP
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 bg-slate-50/50 p-2 rounded-lg mt-2">
+                                <label class="block text-[9px] font-bold text-slate-600 uppercase mb-0.5">Frasa CP dari Kepka BSKAP 046/2025:</label>
+                                <textarea rows="2" class="val-b2-frasacp w-full p-1.5 bg-white border border-slate-200 rounded text-[11px] italic" placeholder='"Kutip frasa kalimat CP asli..."' oninput="simpanDataRefleksi()">${d.frasaCc}</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAHAP 2 -->
+                    <div class="bg-white border border-slate-200 rounded-xl shadow-3xs flex flex-col print-full">
+                        <div class="p-2 bg-purple-500/10 border-b border-slate-200 text-center rounded-t-xl shrink-0">
+                            <h4 class="text-[11px] font-bold text-purple-900 uppercase">TAHAP 2: ASESMEN FORMATIF & SUMATIF</h4>
+                            <p class="text-[9px] text-purple-700 font-medium">(Bukti Ketercapaian TP)</p>
+                        </div>
+                        <div class="p-3 space-y-3 flex-1 text-[11px] print-full">
+                            <div class="bg-purple-50/40 p-2 rounded-lg border border-purple-100/50 space-y-2">
+                                <span class="text-[10px] font-bold text-purple-900 tracking-wider block uppercase">A. Asesmen Formatif (Selama Proses)</span>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-[8px] font-bold text-slate-500 uppercase">Jenis Asesmen:</label>
+                                        <input type="text" class="val-b2-f-jenis w-full p-1 bg-white border border-slate-200 rounded" placeholder="Misal: Observasi" value="${d.fJenis}" oninput="simpanDataRefleksi()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[8px] font-bold text-slate-500 uppercase">Instrumen:</label>
+                                        <input type="text" class="val-b2-f-inst w-full p-1 bg-white border border-slate-200 rounded" placeholder="Misal: Rubrik" value="${d.fInst}" oninput="simpanDataRefleksi()">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-blue-50/40 p-2 rounded-lg border border-blue-100/50 space-y-2">
+                                <span class="text-[10px] font-bold text-blue-900 tracking-wider block uppercase">B. Asesmen Sumatif (Akhir Topik)</span>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-[8px] font-bold text-slate-500 uppercase">Jenis:</label>
+                                        <input type="text" class="val-b2-s-jenis w-full p-1 bg-white border border-slate-200 rounded" placeholder="Misal: Tes Tertulis" value="${d.sJenis}" oninput="simpanDataRefleksi()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[8px] font-bold text-slate-500 uppercase">Bentuk Tugas/Soal:</label>
+                                        <input type="text" class="val-b2-s-bentuk w-full p-1 bg-white border border-slate-200 rounded" placeholder="Misal: Pilihan Ganda" value="${d.sBentuk}" oninput="simpanDataRefleksi()">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[8px] font-bold text-slate-500 uppercase mb-0.5">Kriteria Penilaian / Rubrik Kelulusan:</label>
+                                    <textarea rows="2" class="val-b2-s-kriteria w-full p-1.5 bg-white border border-slate-200 rounded text-[11px]" placeholder="Kriteria keberhasilan..." oninput="simpanDataRefleksi()">${d.sKriteria}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAHAP 3 -->
+                    <div class="bg-white border border-slate-200 rounded-xl shadow-3xs flex flex-col print-full">
+                        <div class="p-2 bg-emerald-500/10 border-b border-slate-200 text-center rounded-t-xl shrink-0">
+                            <h4 class="text-[11px] font-bold text-emerald-900 uppercase">TAHAP 3: AKTIVITAS PEMBELAJARAN</h4>
+                            <p class="text-[9px] text-emerald-700 font-medium">Tulis Aktivitas Intinya Saja</p>
+                        </div>
+                        <div class="p-3 space-y-2 flex-1 text-[11px] print-full">
+                            <div class="space-y-1.5">
+                                <div class="border-l-2 border-emerald-500 pl-2">
+                                    <label class="block text-[9px] font-bold text-emerald-800 uppercase">1. MEMAHAMI:</label>
+                                    <textarea rows="1" class="val-b3-memahami w-full p-1 bg-slate-50/50 border border-slate-200 rounded text-[11px]" placeholder="Membangun konsep..." oninput="simpanDataRefleksi()">${d.mMemahami}</textarea>
+                                </div>
+                                <div class="border-l-2 border-amber-500 pl-2">
+                                    <label class="block text-[9px] font-bold text-amber-800 uppercase">2. MENGAPLIKASI:</label>
+                                    <textarea rows="1" class="val-b3-mengaplikasi w-full p-1 bg-slate-50/50 border border-slate-200 rounded text-[11px]" placeholder="Konteks riil..." oninput="simpanDataRefleksi()">${d.mMengaplikasi}</textarea>
+                                </div>
+                                <div class="border-l-2 border-blue-500 pl-2">
+                                    <label class="block text-[9px] font-bold text-blue-800 uppercase">3. MEREFLEKSI:</label>
+                                    <textarea rows="1" class="val-b3-merefleksi w-full p-1 bg-slate-50/50 border border-slate-200 rounded text-[11px]" placeholder="Evaluasi diri..." oninput="simpanDataRefleksi()">${d.mMerefleksi}</textarea>
+                                </div>
+                            </div>
+                            <div class="pt-1.5 border-t border-slate-100 mt-2">
+                                <label class="block text-[9px] font-bold text-slate-500 uppercase mb-0.5">Sumber / Media Belajar:</label>
+                                <input type="text" class="val-b3-sumber w-full p-1.5 bg-slate-50/50 border border-slate-200 rounded text-[11px]" placeholder="Buku teks, alat peraga..." value="${d.mSumber}" oninput="simpanDataRefleksi()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(divPaket);
+
+            const targetContainerIndikator = divPaket.querySelector(".container-indikator-internal");
+            d.listIndikator.forEach(textIndikator => {
+                buatBarisIndikatorElemen(targetContainerIndikator, textIndikator);
+            });
+
+            perbaruiNomorUrutPaket();
+            simpanDataRefleksi();
+        }
+
+        function buatBarisIndikatorElemen(containerIndikator, textValue = "") {
+            const divBaris = document.createElement("div");
+            divBaris.className = "baris-indikator-item flex gap-1 items-start group";
+            divBaris.innerHTML = `
+                <span class="font-bold text-slate-400 mt-1 label-nomor-indikator-internal">1.</span>
+                <textarea rows="1" class="val-b2-indikator-teks w-full p-1.5 bg-slate-50/30 border border-slate-200 rounded text-[11px]" placeholder="Ketik indikator ketercapaian..." oninput="simpanDataRefleksi()">${textValue}</textarea>
+                <button type="button" onclick="hapusBarisIndikatorInternalElemen(this)" class="no-print opacity-0 group-hover:opacity-100 text-rose-500 hover:text-rose-700 mt-1.5 transition-opacity cursor-pointer" title="Hapus indikator ini">
+                    <span class="material-icons text-xs">close</span>
+                </button>
+            `;
+            containerIndikator.appendChild(divBaris);
+            perbaruiNomorIndikatorInternal(containerIndikator);
+        }
+
+        function tambahBarisIndikatorInternal(idPaket) {
+            const paket = document.getElementById(idPaket);
+            if (paket) {
+                const containerIndikator = paket.querySelector(".container-indikator-internal");
+                buatBarisIndikatorElemen(containerIndikator, "");
+                simpanDataRefleksi();
+            }
+        }
+
+        function hapusBarisIndikatorInternalElemen(tombolNode) {
+            const containerIndikator = tombolNode.closest(".container-indikator-internal");
+            if (containerIndikator.children.length <= 1) {
+                alert("Minimal harus ada 1 indikator ketercapaian di dalam rumusan.");
+                return;
+            }
+            tombolNode.closest(".baris-indikator-item").remove();
+            perbaruiNomorIndikatorInternal(containerIndikator);
+            simpanDataRefleksi();
+        }
+
+        function perbaruiNomorIndikatorInternal(containerIndikator) {
+            const barisItems = containerIndikator.querySelectorAll(".baris-indikator-item");
+            barisItems.forEach((item, index) => {
+                item.querySelector(".label-nomor-indikator-internal").innerText = `${index + 1}.`;
+            });
+        }
+
+        function hapusPaketB2(idPaket) {
+            const container = document.getElementById("container-paket-b2");
+            if (container.children.length <= 1) {
+                alert("Minimal harus terdapat 1 rumusan Backward Design di Bagian II.");
+                return;
+            }
+            document.getElementById(idPaket).remove();
+            perbaruiNomorUrutPaket();
+            simpanDataRefleksi();
+        }
+
+        function perbaruiNomorUrutPaket() {
+            const items = document.getElementsByClassName("paket-b2-item");
+            document.getElementById("counter-paket").innerText = `Jumlah Paket: ${items.length}`;
+            for (let i = 0; i < items.length; i++) {
+                const urutan = i + 1;
+                items[i].querySelector(".label-urutan-paket").innerText = `RUMUSAN ${urutan}`;
+                items[i].querySelector(".label-header-tahap1").innerText = `TAHAP 1: RUMUSAN ${urutan} TP`;
+                items[i].querySelector(".label-input-tp").innerText = `RUMUSAN ${urutan} TP YANG JELAS & TERUKUR:`;
+            }
+        }
+
+        function dapatkanDataPaketB2() {
+            const items = document.getElementsByClassName("paket-b2-item");
+            const arrData = [];
+            for (let i = 0; i < items.length; i++) {
+                const p = items[i];
+                const nodesTeksIndikator = p.querySelectorAll(".val-b2-indikator-teks");
+                const arrTeksIndikator = [];
+                nodesTeksIndikator.forEach(node => arrTeksIndikator.push(node.value));
+
+                arrData.push({
+                    tp: p.querySelector(".val-b2-tp").value,
+                    listIndikator: arrTeksIndikator,
+                    frasaCc: p.querySelector(".val-b2-frasacp").value,
+                    fJenis: p.querySelector(".val-b2-f-jenis").value,
+                    fInst: p.querySelector(".val-b2-f-inst").value,
+                    sJenis: p.querySelector(".val-b2-s-jenis").value,
+                    sBentuk: p.querySelector(".val-b2-s-bentuk").value,
+                    sKriteria: p.querySelector(".val-b2-s-kriteria").value,
+                    mMemahami: p.querySelector(".val-b3-memahami").value,
+                    mMengaplikasi: p.querySelector(".val-b3-mengaplikasi").value,
+                    mMerefleksi: p.querySelector(".val-b3-merefleksi").value,
+                    mSumber: p.querySelector(".val-b3-sumber").value
+                });
+            }
+            return arrData;
+        }
+
+
+        /* ============================ LOCAL STORAGE CORE ============================ */
+        function simpanDataRefleksi() {
+            const dataLK = {
+                nama: document.getElementById("lk-nama").value,
+                mapel: document.getElementById("lk-mapel").value,
+                kelas: document.getElementById("lk-kelas").value,
+                tabelDinamisBI: dapatkanDataTabelDinamis(),
+                biKesimpulan: document.getElementById("bi-kesimpulan").value,
+                listPaketB2: dapatkanDataPaketB2(),
+                rfl1: document.getElementById("rfl-1").value,
+                rfl2: document.getElementById("rfl-2").value,
+                rfl3: document.getElementById("rfl-3").value,
+                rfl4: document.getElementById("rfl-4").value
+            };
+            localStorage.setItem(KEY_STORAGE, JSON.stringify(dataLK));
+            
+            const statusNode = document.getElementById("status-penyimpanan");
+            statusNode.innerText = "Menyimpan...";
+            statusNode.className = "text-[10px] bg-blue-600 text-white px-2 py-1 rounded font-bold";
+            setTimeout(() => {
+                statusNode.innerText = "Autosave Aktif";
+                statusNode.className = "text-[10px] bg-emerald-600 text-white px-2 py-1 rounded font-medium";
+            }, 400);
+        }
+
+        function dapatkanDataTabelDinamis() {
+            const rows = document.getElementById("body-tabel-kompetensi").children;
+            const dataTabel = [];
+            for (let i = 0; i < rows.length; i++) {
+                const kompetensi = rows[i].querySelector(".lk-dinamis-kompetensi").value;
+                const indikator = rows[i].querySelector(".lk-dinamis-indikator").value;
+                const persen = rows[i].querySelector(".lk-dinamis-persen").value;
+                dataTabel.push({ kompetensi, indikator, persen });
+            }
+            return dataTabel;
+        }
+
+        function muatDataRefleksi() {
+            const dataMentah = localStorage.getItem(KEY_STORAGE);
+            
+            document.getElementById("body-tabel-kompetensi").innerHTML = "";
+            document.getElementById("container-paket-b2").innerHTML = "";
+
+            if (!dataMentah) {
+                tambahBarisKompetensi();
+                tambahPaketB2();
+                return;
+            }
+            
+            const data = JSON.parse(dataMentah);
+            document.getElementById("lk-nama").value = data.nama || "";
+            document.getElementById("lk-mapel").value = data.mapel || "";
+            document.getElementById("lk-kelas").value = data.kelas || "";
+            document.getElementById("bi-kesimpulan").value = data.biKesimpulan || "";
+            document.getElementById("rfl-1").value = data.rfl1 || "";
+            document.getElementById("rfl-2").value = data.rfl2 || "";
+            document.getElementById("rfl-3").value = data.rfl3 || "";
+            document.getElementById("rfl-4").value = data.rfl4 || "";
+
+            if (data.tabelDinamisBI && data.tabelDinamisBI.length > 0) {
+                data.tabelDinamisBI.forEach(item => {
+                    tambahBarisKompetensi(item.kompetensi, item.indikator, item.persen);
+                });
+            } else {
+                tambahBarisKompetensi();
+            }
+
+            if (data.listPaketB2 && data.listPaketB2.length > 0) {
+                data.listPaketB2.forEach(paket => {
+                    tambahPaketB2(paket);
+                });
+            } else {
+                tambahPaketB2();
+            }
+        }
+
+        function bersihkanCache() {
+            if (confirm("Kosongkan semua isian dan hapus seluruh baris tambahan?")) {
+                localStorage.removeItem(KEY_STORAGE);
+                location.reload();
+            }
+        }
+
+        function jalankanCetak() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

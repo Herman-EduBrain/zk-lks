@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LK 3: Format Revisi Soal Asesmen (Mendukung Gambar & Live Preview)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #004085; /* Disesuaikan ke biru tua resmi dinas sesuai screenshot */
+            --primary-hover: #002752;
+            --secondary-color: #f8fafc;
+            --border-color: #cbd5e1;
+            --text-color: #1e293b;
+            --save-color: #16a34a;
+            --save-hover: #15803d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f1f5f9;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        /* STYLING KOP / BANNER HEADER SESUAI SCREENSHOT */
+        .kop-banner {
+            background-color: #003399; /* Warna biru pekat dinas */
+            color: white;
+            padding: 20px 25px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .kop-kiri h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .kop-kiri p {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            color: #cbd5e1;
+            font-weight: 400;
+        }
+
+        .kop-kanan {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 8px 15px;
+            border-radius: 10px;
+            text-align: right;
+        }
+
+        .kop-kanan .nama {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .kop-kanan .instansi {
+            font-size: 11px;
+            color: #cbd5e1;
+            margin: 2px 0 0 0;
+        }
+
+        h3 {
+            text-align: center;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .panel-info {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #003399;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* Grid Identitas */
+        .grid-input {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            background: var(--secondary-color);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 12px;
+            color: #334155;
+        }
+
+        .form-group input {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 13.5px;
+        }
+
+        /* Tabel Utama */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            table-layout: fixed;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+
+        th {
+            background-color: #003399;
+            color: white;
+            text-align: center;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .center { text-align: center; }
+
+        .cell-textarea {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            box-sizing: border-box;
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        /* Kotak Live Preview */
+        .live-preview-container {
+            margin-top: 8px;
+            padding: 10px;
+            background-color: #fafafa;
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            min-height: 40px;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            color: #334155;
+        }
+        
+        .live-preview-container strong.preview-label {
+            display: block;
+            font-size: 11px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 2px;
+        }
+
+        /* Unggah Gambar Per Kolom */
+        .img-control-box {
+            background: #f1f5f9;
+            border: 1px dashed #cbd5e1;
+            padding: 6px;
+            border-radius: 6px;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .img-preview-wrap {
+            margin-top: 8px;
+            position: relative;
+            border: 1px solid #e2e8f0;
+            padding: 4px;
+            background: #fff;
+            border-radius: 4px;
+            max-width: 100%;
+        }
+
+        .img-preview-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .btn-del-img {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Cetak Mirror */
+        .print-mirror {
+            display: none;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+        
+        .print-img-target {
+            display: block;
+            margin: 8px 0;
+            max-width: 100%;
+            text-align: center;
+        }
+        .print-img-target img {
+            max-width: 280px;
+            height: auto;
+        }
+
+        /* Tombol */
+        .btn-container {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .flex-gap { display: flex; gap: 12px; }
+        .btn-add { background-color: #003399; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-print { background-color: #1e293b; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-save { background-color: var(--save-color); color: white; border: none; padding: 10px 24px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-reset { background-color: #e2e8f0; color: #475569; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-delete { background-color: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+
+        .status-badge {
+            float: right; font-size: 11px; background-color: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 20px; font-weight: 600;
+            margin-top: -5px;
+        }
+        .status-badge.unsaved { background-color: #fef08a; color: #854d0e; }
+
+        .app-footer {
+            margin-top: 40px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px dashed var(--border-color); padding-top: 15px;
+        }
+
+        @media print {
+            .no-print, .btn-delete, .status-badge, .panel-info, .app-footer, .img-control-box, .live-preview-container {
+                display: none !important;
+            }
+            body { background-color: #fff !important; margin: 0 !important; padding: 0 !important; }
+            .container { box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
+            
+            /* Menjaga agar Banner Kop tetap ikut tercetak dengan rapi */
+            .kop-banner {
+                background-color: #003399 !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                border-radius: 8px !important;
+            }
+            .kop-kanan {
+                border: 1px solid rgba(255, 255, 255, 0.4) !important;
+                background-color: rgba(255, 255, 255, 0.1) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .cell-textarea { display: none !important; }
+            .print-mirror { display: block !important; }
+            
+            th { background-color: #003399 !important; color: white !important; border: 1px solid #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            td { border: 1px solid #000 !important; }
+            tr { page-break-inside: avoid !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="kop-banner">
+        <div class="kop-kiri">
+            <h1>Analisis Hasil Tes Kemampuan Akademik</h1>
+            <p>Dinas Pendidikan Aceh — 2026</p>
+        </div>
+        <div class="kop-kanan">
+            <p class="nama">Dibuat oleh : Herman, S.Pd.</p>
+            <p class="instansi">Guru Fisika SMAN Negeri Modal Bangsa</p>
+        </div>
+    </div>
+
+    <span class="status-badge" id="lbl_status">● Seluruh Data Sinkron</span>
+    <h3 style="text-align: left; margin-bottom: 20px; font-weight: 600; color: #334155;">LEMBAR KERJA (LK) 3: REVISI SOAL ASESMEN</h3>
+
+    <div class="panel-info no-print">
+        <strong>🎯 Tujuan Lembar Kerja Guru:</strong>
+        <ul>
+            <li>Menganalisis keselarasan TP, kompetensi TKA, dan instrumen asesmen.</li>
+            <li>Mengidentifikasi kelemahan soal berdasarkan kaidah penulisan tes terstandar (Substansi, Konstruksi, Bahasa).</li>
+            <li>Merevisi soal agar lebih kontekstual, berbasis penalaran, dan mendukung kesuksesan literasi-numerasi siswa.</li>
+        </ul>
+    </div>
+    
+    <div class="panel-info no-print" style="border-left: 4px solid #10b981; background-color: #f0fdf4; margin-top: -15px;">
+        <strong>📐 Panduan Persamaan Matematis (LaTeX):</strong>
+        <div style="margin-top: 5px; font-size: 13px;">
+            Aplikasi ini mendukung penulisan simbol Fisika & Matematika menggunakan standar LaTeX. Rumus akan otomatis dirender langsung di kotak <b>PRATINJAU LIVE</b> saat Bapak/iBU selesai mengetik:
+            <ul style="margin: 5px 0 0 20px; padding: 0;">
+                <li><b>Di dalam kalimat (Inline Math):</b> Apit rumus dengan satu tanda dolar, contoh: <code style="color:#047857; font-weight:bold;">$E = mc^2$</code> atau <code style="color:#047857; font-weight:bold;">$\Delta t$</code>.</li>
+                <li><b>Baris baru / Tengah (Display Math):</b> Apit rumus dengan dua tanda dolar, contoh: <code style="color:#047857; font-weight:bold;">$$\Sigma F = m \cdot a$$</code>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="panel-info no-print">
+        <strong>💡 Panduan Gambar:</strong> Bapak/Ibu bisa mengunggah berkas gambar/bagan terpisah untuk kolom <b>Soal Sebelum</b> maupun <b>Soal Setelah</b> revisi. Gunakan penanda teks <code style="color:#b91c1c; font-weight:bold;">[GAMBAR]</code> di baris kalimat mana saja untuk mengatur letak visualisasi grafis tersebut saat dicetak.
+    </div>
+
+    <div class="grid-input">
+        <div class="form-group">
+            <label>Nama Guru</label>
+            <input type="text" id="nama_guru" oninput="tandaiAdaPerubahan()" value="Herman, S.Pd.">
+        </div>
+        <div class="form-group">
+            <label>Mata Pelajaran</label>
+            <input type="text" id="mata_pelajaran" oninput="tandaiAdaPerubahan()" value="Fisika">
+        </div>
+        <div class="form-group">
+            <label>Asal Sekolah</label>
+            <input type="text" id="asal_sekolah" oninput="tandaiAdaPerubahan()" value="SMA Negeri Modal Bangsa">
+        </div>
+        <div class="form-group">
+            <label style="color: #003399;">Kelas / Fase</label>
+            <input type="text" id="kelas_fase" style="border: 2px solid #003399; font-weight: bold;" oninput="tandaiAdaPerubahan()" value="Kelas XI / Fase F">
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table id="tabel_revisi">
+            <thead>
+                <tr>
+                    <th style="width: 4%;">No</th>
+                    <th style="width: 33%;">Soal Sebelum Revisi</th>
+                    <th style="width: 26%;">Rekomendasi Hasil Analisis</th>
+                    <th style="width: 31%;">Soal Setelah Revisi</th>
+                    <th style="width: 6%;" class="no-print">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="body_revisi"></tbody>
+        </table>
+    </div>
+
+    <div class="btn-container no-print" style="margin-bottom: 30px;">
+        <button class="btn-add" onclick="tambahBarisBaru()">➕ Tambah Baris Soal Baru</button>
+    </div>
+
+    <div class="btn-container no-print" style="border-top: 1px solid var(--border-color); padding-top: 20px;">
+        <div class="flex-gap">
+            <button class="btn-save" id="btn_simpan" onclick="simpanKeLocalStorage(true)">💾 Simpan Data Revisi</button>
+            <button class="btn-print" onclick="jalankanCetak()">🖨️ Cetak / Save PDF</button>
+        </div>
+        <button class="btn-reset" onclick="resetKeDefault()">↺ Reset Kosong</button>
+    </div>
+
+    <div class="app-footer no-print">
+        Sistem Aplikasi Pemetaan Berkas Evaluasi — SMAN Negeri Modal Bangsa.
+    </div>
+</div>
+
+<script>
+    const STORAGE_KEY_LK3_IMG = "aplikasi_lk3_revisi_soal_img_v1";
+
+    const dataAwalDefault = {
+        guru: "Herman, S.Pd.", mapel: "Fisika", sekolah: "SMA Negeri Modal Bangsa", fase: "Kelas XI / Fase F",
+        items: [
+            {
+                sebelum: "Sebuah mobil bergerak dengan kecepatan awal tertentu kemudian direm. Berapakah jarak yang ditempuh mobil sampai berhenti jika grafik kecepatannya seperti di bawah ini?\n\n[GAMBAR]",
+                imgSebelumB64: "",
+                rekomendasi: "1. Soal tidak memuat konteks stimulus dunia nyata.\n2. Pertanyaan terlalu konvensional dan langsung tertuju pada rumus.\n3. Perlu diubah agar melatih literasi numerasi siswa dengan menghadirkan studi kasus pengereman darurat.",
+                sesudah: "Seorang pengemudi truk melihat pohon tumbang di tengah jalan pada jarak 100 meter di depannya. Pengemudi langsung menginjak rem, dan dinamika penurunan kecepatan truk dengan fungsi terhadap waktu $v(t) = v_0 - at$ terekam oleh sistem odometer digital sebagai berikut:\n\n[GAMBAR]\n\nBerdasarkan analisis grafik fungsi tersebut, apakah truk akan menabrak pohon? Buktikan dengan perhitungan integral luas daerah!\n\n$$\\Delta s = \\int_{0}^{t} v(t) \\, dt$$",
+                imgSesudahB64: ""
+            }
+        ]
+    };
+
+    document.addEventListener("DOMContentLoaded", () => { muatData(); });
+
+    function muatData() {
+        const localData = localStorage.getItem(STORAGE_KEY_LK3_IMG);
+        if (!localData) {
+            document.getElementById("nama_guru").value = dataAwalDefault.guru;
+            document.getElementById("mata_pelajaran").value = dataAwalDefault.mapel;
+            document.getElementById("asal_sekolah").value = dataAwalDefault.sekolah;
+            document.getElementById("kelas_fase").value = dataAwalDefault.fase;
+            renderTabel(dataAwalDefault.items);
+            return;
+        }
+        const parsed = JSON.parse(localData);
+        document.getElementById("nama_guru").value = parsed.guru || "";
+        document.getElementById("mata_pelajaran").value = parsed.mapel || "";
+        document.getElementById("asal_sekolah").value = parsed.sekolah || "";
+        document.getElementById("kelas_fase").value = parsed.fase || "";
+        renderTabel(parsed.items || []);
+    }
+
+    function renderTabel(arrItems) {
+        const tbody = document.getElementById("body_revisi");
+        tbody.innerHTML = "";
+
+        arrItems.forEach((item, index) => {
+            const tr = document.createElement("tr");
+            const hasImgSebelum = item.imgSebelumB64 && item.imgSebelumB64.trim() !== "";
+            const hasImgSesudah = item.imgSesudahB64 && item.imgSesudahB64.trim() !== "";
+
+            tr.innerHTML = `
+                <td class="center" style="font-weight:bold; color:#64748b; padding-top:14px;">${index + 1}</td>
+                <td>
+                    <textarea class="cell-textarea key-sebelum" onchange="perbaruiPratinjauSatuCell(this, ${index}, 'seb')" oninput="tandaiAdaPerubahan()">${item.sebelum || ''}</textarea>
+                    <div class="live-preview-container no-print" id="preview_seb_${index}"><strong class="preview-label">👁️ Pratinjau Live</strong>${item.sebelum || ''}</div>
+                    <div class="img-control-box no-print">
+                        <label>🖼️ Upload Gambar Sebelum:<br><input type="file" accept="image/*" onchange="prosesGambar(this, ${index}, 'sebelum')" style="font-size:11px; margin-top:3px;"></label>
+                    </div>
+                    <div class="img-preview-wrap" id="wrap_prev_seb_${index}" style="display: ${hasImgSebelum ? 'block' : 'none'};">
+                        <button class="btn-del-img" onclick="hapusGambar(${index}, 'sebelum')">×</button>
+                        <img src="${hasImgSebelum ? item.imgSebelumB64 : ''}" id="img_prev_seb_${index}">
+                    </div>
+                    <input type="hidden" class="hidden-seb-b64" id="hidden_seb_${index}" value="${hasImgSebelum ? item.imgSebelumB64 : ''}">
+                    <div class="print-mirror"></div>
+                    <div class="print-img-target" id="print_img_target_seb_${index}"></div>
+                </td>
+                <td>
+                    <textarea class="cell-textarea key-rekomendasi" onchange="perbaruiPratinjauSatuCell(this, ${index}, 'recom')" oninput="tandaiAdaPerubahan()">${item.rekomendasi || ''}</textarea>
+                    <div class="live-preview-container no-print" id="preview_recom_${index}"><strong class="preview-label">👁️ Pratinjau Live</strong>${item.rekomendasi || ''}</div>
+                    <div class="print-mirror"></div>
+                </td>
+                <td>
+                    <textarea class="cell-textarea key-sesudah" onchange="perbaruiPratinjauSatuCell(this, ${index}, 'ses')" oninput="tandaiAdaPerubahan()">${item.sesudah || ''}</textarea>
+                    <div class="live-preview-container no-print" id="preview_ses_${index}"><strong class="preview-label">👁️ Pratinjau Live</strong>${item.sesudah || ''}</div>
+                    <div class="img-control-box no-print">
+                        <label>🖼️ Upload Gambar Setelah:<br><input type="file" accept="image/*" onchange="prosesGambar(this, ${index}, 'sesudah')" style="font-size:11px; margin-top:3px;"></label>
+                    </div>
+                    <div class="img-preview-wrap" id="wrap_prev_ses_${index}" style="display: ${hasImgSesudah ? 'block' : 'none'};">
+                        <button class="btn-del-img" onclick="hapusGambar(${index}, 'sesudah')">×</button>
+                        <img src="${hasImgSesudah ? item.imgSesudahB64 : ''}" id="img_prev_ses_${index}">
+                    </div>
+                    <input type="hidden" class="hidden-ses-b64" id="hidden_ses_${index}" value="${hasImgSesudah ? item.imgSesudahB64 : ''}">
+                    <div class="print-mirror"></div>
+                    <div class="print-img-target" id="print_img_target_ses_${index}"></div>
+                </td>
+                <td class="center no-print" style="padding-top:14px;"><button type="button" class="btn-delete" onclick="hapusBaris(${index})">Hapus</button></td>
+            `;
+            tbody.appendChild(tr);
+            pemicuRenderMathJaxAwal(index);
+        });
+        setLabelStatus(true);
+    }
+
+    function perbaruiPratinjauSatuCell(textareaElement, index, subType) {
+        const targetPreviewDiv = document.getElementById(`preview_${subType}_${index}`);
+        if(targetPreviewDiv) {
+            targetPreviewDiv.innerHTML = `<strong class="preview-label">👁️ Pratinjau Live</strong>` + textareaElement.value;
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([targetPreviewDiv]);
+            }
+        }
+    }
+
+    function pemicuRenderMathJaxAwal(index) {
+        if(window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([
+                document.getElementById(`preview_seb_${index}`),
+                document.getElementById(`preview_recom_${index}`),
+                document.getElementById(`preview_ses_${index}`)
+            ]);
+        }
+    }
+
+    function prosesGambar(input, index, tipe) {
+        const file = input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const b64 = e.target.result;
+            if (tipe === 'sebelum') {
+                document.getElementById(`hidden_seb_${index}`).value = b64;
+                document.getElementById(`img_prev_seb_${index}`).src = b64;
+                document.getElementById(`wrap_prev_seb_${index}`).style.display = "block";
+            } else {
+                document.getElementById(`hidden_ses_${index}`).value = b64;
+                document.getElementById(`img_prev_ses_${index}`).src = b64;
+                document.getElementById(`wrap_prev_ses_${index}`).style.display = "block";
+            }
+            tandaiAdaPerubahan();
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function hapusGambar(index, tipe) {
+        if (tipe === 'sebelum') {
+            document.getElementById(`hidden_seb_${index}`).value = "";
+            document.getElementById(`img_prev_seb_${index}`).src = "";
+            document.getElementById(`wrap_prev_seb_${index}`).style.display = "none";
+        } else {
+            document.getElementById(`hidden_ses_${index}`).value = "";
+            document.getElementById(`img_prev_ses_${index}`).src = "";
+            document.getElementById(`wrap_prev_ses_${index}`).style.display = "none";
+        }
+        tandaiAdaPerubahan();
+    }
+
+    function kumpulkanDataDariUI() {
+        const rows = document.getElementById("body_revisi").children;
+        const list = [];
+        for (let i = 0; i < rows.length; i++) {
+            list.push({
+                sebelum: rows[i].querySelector(".key-sebelum").value,
+                imgSebelumB64: document.getElementById(`hidden_seb_${i}`).value,
+                rekomendasi: rows[i].querySelector(".key-rekomendasi").value,
+                sesudah: rows[i].querySelector(".key-sesudah").value,
+                imgSesudahB64: document.getElementById(`hidden_ses_${i}`).value
+            });
+        }
+        return list;
+    }
+
+    function tambahBarisBaru() {
+        const current = kumpulkanDataDariUI();
+        current.push({ sebelum: "", imgSebelumB64: "", rekomendasi: "", sesudah: "", imgSesudahB64: "" });
+        renderTabel(current);
+        tandaiAdaPerubahan();
+    }
+
+    function hapusBaris(index) {
+        const current = kumpulkanDataDariUI();
+        if (current.length <= 1) return;
+        if (confirm("Hapus baris data ini?")) {
+            current.splice(index, 1);
+            renderTabel(current);
+            tandaiAdaPerubahan();
+        }
+    }
+
+    function tandaiAdaPerubahan() { setLabelStatus(false); }
+
+    function setLabelStatus(isSinkron) {
+        const lbl = document.getElementById("lbl_status");
+        const btn = document.getElementById("btn_simpan");
+        if(isSinkron) {
+            lbl.innerText = "● Seluruh Data Sinkron"; lbl.classList.remove("unsaved"); btn.style.boxShadow = "none";
+        } else {
+            lbl.innerText = "● Ada Perubahan (Belum Disimpan)"; lbl.classList.add("unsaved"); btn.style.boxShadow = "0 0 10px rgba(22,163,74,0.5)";
+        }
+    }
+
+    function simpanKeLocalStorage(alertUser = false) {
+        const paket = {
+            guru: document.getElementById("nama_guru").value,
+            mapel: document.getElementById("mata_pelajaran").value,
+            sekolah: document.getElementById("asal_sekolah").value,
+            fase: document.getElementById("kelas_fase").value,
+            items: kumpulkanDataDariUI()
+        };
+        localStorage.setItem(STORAGE_KEY_LK3_IMG, JSON.stringify(paket));
+        setLabelStatus(true);
+        if(alertUser) alert("✓ Berhasil menyimpan instrumen, gambar, dan pembaharuan pratinjau LK 3!");
+    }
+
+    function jalankanCetak() {
+        simpanKeLocalStorage(false);
+        const rows = document.getElementById("body_revisi").children;
+
+        for (let i = 0; i < rows.length; i++) {
+            const tSebelum = rows[i].querySelector(".key-sebelum");
+            const tRekomendasi = rows[i].querySelector(".key-rekomendasi");
+            const tSesudah = rows[i].querySelector(".key-sesudah");
+
+            const mirrors = rows[i].querySelectorAll(".print-mirror");
+            mirrors[0].innerText = tSebelum.value;
+            mirrors[1].innerText = tRekomendasi.value;
+            mirrors[2].innerText = tSesudah.value;
+
+            prosesGambarMirrorPrint(i, 'seb', document.getElementById(`hidden_seb_${i}`).value, tSebelum.value, mirrors[0]);
+            prosesGambarMirrorPrint(i, 'ses', document.getElementById(`hidden_ses_${i}`).value, tSesudah.value, mirrors[2]);
+        }
+
+        if(window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise().then(() => { setTimeout(() => { window.print(); }, 250); });
+        } else {
+            setTimeout(() => { window.print(); }, 250);
+        }
+    }
+
+    function prosesGambarMirrorPrint(index, subType, b64Data, teksAsli, mirrorElement) {
+        const targetDiv = document.getElementById(`print_img_target_${subType}_${index}`);
+        targetDiv.innerHTML = "";
+
+        if (b64Data && b64Data.trim() !== "") {
+            const tagImg = `<div class="print-img-target"><img src="${b64Data}"></div>`;
+            if (teksAsli.includes("[GAMBAR]")) {
+                mirrorElement.innerHTML = teksAsli.replace("[GAMBAR]", tagImg);
+            } else {
+                targetDiv.innerHTML = tagImg;
+            }
+        } else {
+            mirrorElement.innerHTML = teksAsli.replace("[GAMBAR]", "");
+        }
+    }
+
+    function resetKeDefault() {
+        if(confirm("Kembalikan ke format awal?")) {
+            localStorage.removeItem(STORAGE_KEY_LK3_IMG);
+            location.reload();
+        }
+    }
+</script>
+
+</body>
+</html>
